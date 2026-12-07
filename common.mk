@@ -375,10 +375,6 @@ PRODUCT_PACKAGES += \
     SettingsOverlayMalibu \
     SimpleDeviceConfigOverlayMalibu
 
-# Parts
-PRODUCT_PACKAGES += \
-    GoogleParts
-
 # Properties
 TARGET_PRODUCT_PROP += device/google/malibu/product.prop
 TARGET_SYSTEM_EXT_PROP += device/google/malibu/system_ext.prop
