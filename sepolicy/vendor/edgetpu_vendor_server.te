@@ -18,3 +18,11 @@ allow edgetpu_vendor_server hal_camera_default:fd use;
 allow edgetpu_vendor_server proc_overcommit_memory:file r_file_perms;
 allow edgetpu_vendor_server proc_version:file r_file_perms;
 allow edgetpu_vendor_server vndbinder_device:chr_file { ioctl map open read write };
+
+allow edgetpu_vendor_server appdomain:memfd_file { getattr map read write };
+allow edgetpu_vendor_server google_camera_app:memfd_file { getattr map read write };
+allow edgetpu_vendor_server hal_audio_default:memfd_file { getattr map read write };
+allow edgetpu_vendor_server hal_camera_default:memfd_file { getattr map read write };
+allow edgetpu_vendor_server mediacodec_google:binder { call transfer };
+allow edgetpu_vendor_server mediacodec_google:fd use;
+allow edgetpu_vendor_server self:memfd_file { create getattr map read write };

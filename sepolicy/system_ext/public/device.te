@@ -1,3 +1,6 @@
 type edgetpu_device, dev_type, isolated_compute_allowed_device, mlstrustedobject;
 type fips_block_device, dev_type;
 type ufs_internal_block_device, dev_type;
+
+# Pixel 11 (MediaTek T900 modem WWAN ports)
+type mtk_wwan_device, dev_type, mlstrustedobject;

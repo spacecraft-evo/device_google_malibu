@@ -1,0 +1,8 @@
+type dump_ril, domain, hal_dumpstate;
+type dump_ril_exec, file_type, exec_type, vendor_file_type;
+allow dump_ril dump_ril_exec:file { entrypoint execute getattr map open read };
+allow dump_ril dumpstate:fd use;
+allow dump_ril dumpstate:fifo_file { getattr write };
+allow dump_ril hal_dumpstate_default:fd use;
+allow dump_ril hal_dumpstate_default:process sigchld;
+allow dump_ril shell_data_file:file { getattr write };

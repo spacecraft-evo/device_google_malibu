@@ -1,0 +1,2 @@
+allow hal_modem_logging dump_modem_log:memfd_file { getattr map read write };
+allow hal_modem_logging pixel_modem_app:memfd_file { getattr map read write };

@@ -1,0 +1,10 @@
+type set_fg_model, domain;
+type set_fg_model_exec, file_type, exec_type, vendor_file_type;
+allow set_fg_model init:unix_stream_socket connectto;
+allow set_fg_model property_socket:sock_file write;
+allow set_fg_model set_fg_model_exec:file { entrypoint execute getattr map open read };
+allow set_fg_model sysfs_batteryinfo:dir { getattr ioctl lock open read search watch watch_reads };
+allow set_fg_model sysfs_batteryinfo:file { getattr ioctl lock map open read watch watch_reads };
+allow set_fg_model sysfs_batteryinfo:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow set_fg_model vendor_battery_fg_prop:file { getattr map open read };
+allow set_fg_model vendor_battery_fg_prop:property_service set;

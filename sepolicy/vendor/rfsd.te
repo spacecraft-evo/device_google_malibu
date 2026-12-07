@@ -1,8 +1,6 @@
 type rfsd, domain;
 type rfsd_exec, exec_type, file_type, vendor_file_type;
 
-get_prop(rfsd, vendor_cbd_prop)
-
 init_daemon_domain(rfsd)
 
 set_prop(rfsd, vendor_modem_prop)

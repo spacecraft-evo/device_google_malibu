@@ -15,3 +15,4 @@ allow pixelntnservice_app netstats_service:service_manager find;
 allow pixelntnservice_app radio_service:service_manager find;
 allow pixelntnservice_app registry_service:service_manager find;
 allow pixelntnservice_app thermal_service:service_manager find;
+set_prop(pixelntnservice_app, telephony_ril_ntn_sim_deact_prop)

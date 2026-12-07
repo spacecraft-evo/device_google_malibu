@@ -1,6 +1,5 @@
 hal_client_domain(grilservice_app, hal_power_stats)
 
-binder_call(grilservice_app, hal_aidl_radio_ext)
 binder_call(grilservice_app, hal_audio_default)
 binder_call(grilservice_app, hal_bluetooth_btlinux)
 binder_call(grilservice_app, hal_wifi_ext)
@@ -32,3 +31,11 @@ allow grilservice_app network_management_service:service_manager find;
 allow grilservice_app radio_service:service_manager find;
 allow grilservice_app scone_aidl_service:service_manager find;
 allow grilservice_app wifi_service:service_manager find;
+
+allow grilservice_app app_function_service:service_manager find;
+allow grilservice_app pixel_bluetooth_service_type:service_manager find;
+allow grilservice_app sysfs_kernel_metrics:dir { getattr ioctl lock open read search watch watch_reads };
+allow grilservice_app sysfs_kernel_metrics:file { getattr ioctl lock map open read watch watch_reads };
+allow grilservice_app sysfs_kernel_metrics:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow grilservice_app vendor_mtk_radio_prop:file { getattr map open read };
+dontaudit grilservice_app default_android_service:service_manager find;

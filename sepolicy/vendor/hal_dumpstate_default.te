@@ -13,3 +13,24 @@ allow hal_dumpstate_default sysfs_wlc:file r_file_perms;
 allow hal_dumpstate_default touch_context_service:service_manager find;
 
 neverallow hal_dumpstate_default { vendor_file_type -vendor_toolbox_exec }:file execute_no_trans;
+
+allow hal_dumpstate_default dump_cpm:process { rlimitinh siginh sigkill signal transition };
+allow hal_dumpstate_default dump_cpm_exec:file { execute getattr map open read };
+allow hal_dumpstate_default dump_firmware:process { rlimitinh siginh sigkill signal transition };
+allow hal_dumpstate_default dump_firmware_exec:file { execute getattr map open read };
+allow hal_dumpstate_default dump_modem_log:process { rlimitinh siginh sigkill signal transition };
+allow hal_dumpstate_default dump_modem_log_exec:file { execute getattr map open read };
+allow hal_dumpstate_default dump_modem_syslog:process { rlimitinh siginh sigkill signal transition };
+allow hal_dumpstate_default dump_modem_syslog_exec:file { execute getattr map open read };
+allow hal_dumpstate_default dump_ril:process { rlimitinh siginh sigkill signal transition };
+allow hal_dumpstate_default dump_ril_exec:file { execute getattr map open read };
+dontaudit hal_dumpstate_default dump_cpm:process noatsecure;
+dontaudit hal_dumpstate_default dump_firmware:process noatsecure;
+dontaudit hal_dumpstate_default dump_modem_log:process noatsecure;
+dontaudit hal_dumpstate_default dump_modem_syslog:process noatsecure;
+dontaudit hal_dumpstate_default dump_ril:process noatsecure;
+type_transition hal_dumpstate_default dump_cpm_exec:process dump_cpm;
+type_transition hal_dumpstate_default dump_firmware_exec:process dump_firmware;
+type_transition hal_dumpstate_default dump_modem_log_exec:process dump_modem_log;
+type_transition hal_dumpstate_default dump_modem_syslog_exec:process dump_modem_syslog;
+type_transition hal_dumpstate_default dump_ril_exec:process dump_ril;

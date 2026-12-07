@@ -1,0 +1,7 @@
+type gnss_fw_log, domain;
+type gnss_fw_log_exec, file_type, exec_type, vendor_file_type;
+allow gnss_fw_log gnss_fw_log_exec:file { entrypoint execute getattr map open read };
+allow gnss_fw_log mtk_wwan_device:chr_file { open read write };
+allow gnss_fw_log self:netlink_kobject_uevent_socket { bind create read setopt };
+allow gnss_fw_log vendor_gps_file:dir { add_name create getattr ioctl lock open read remove_name rename reparent rmdir search setattr watch watch_reads write };
+allow gnss_fw_log vendor_gps_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };

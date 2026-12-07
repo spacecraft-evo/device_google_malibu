@@ -1,3 +1,6 @@
 hal_client_domain(system_app, hal_fingerprint)
 
 set_prop(system_app, fingerprint_sp_prop)
+
+allow system_app hal_wireless_charger:binder call;
+allow system_app hal_wireless_charger:fd use;

@@ -1,0 +1,1 @@
+allow vendor_usb_aoa_helper usb_control_prop:file { getattr map open read };

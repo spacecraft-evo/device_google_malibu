@@ -1,0 +1,2 @@
+allow hwservicemanager md_rfs:binder { call transfer };
+allow hwservicemanager mtk_thinmd:binder { call transfer };

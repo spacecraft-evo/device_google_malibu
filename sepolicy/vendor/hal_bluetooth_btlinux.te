@@ -25,3 +25,7 @@ allow hal_bluetooth_btlinux vendor_bt_data_file:dir rw_dir_perms;
 allow hal_bluetooth_btlinux vendor_bt_data_file:file create_file_perms;
 allow hal_bluetooth_btlinux vendor_bt_data_file:sock_file create_file_perms;
 allow hal_bluetooth_btlinux wb_coexistence_dev:chr_file rw_file_perms;
+
+allow hal_bluetooth_btlinux kmsg_device:chr_file { append lock map open write };
+allow hal_bluetooth_btlinux mnt_vendor_file:dir search;
+allow hal_bluetooth_btlinux persist_file:dir search;

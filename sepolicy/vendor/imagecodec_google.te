@@ -1,0 +1,11 @@
+type imagecodec_google, domain, halclientdomain, hal_graphics_allocator_client;
+type imagecodec_google_exec, file_type, exec_type, vendor_file_type;
+allow imagecodec_google dumpstate:binder transfer;
+allow imagecodec_google google_camera_app:binder transfer;
+allow imagecodec_google hal_camera_default:binder transfer;
+allow imagecodec_google hal_graphics_allocator:memfd_file { getattr map read write };
+allow imagecodec_google hal_imagecodec_google_service:service_manager { add find };
+allow imagecodec_google imagecodec_google_exec:file { entrypoint execute getattr map open read };
+allow imagecodec_google jpeg_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow imagecodec_google servicemanager:binder { call transfer };
+allow imagecodec_google shell:binder transfer;

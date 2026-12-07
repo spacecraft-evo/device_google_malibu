@@ -1,0 +1,3 @@
+type disable_contaminant_detection, domain;
+type disable_contaminant_detection_exec, file_type, exec_type, vendor_file_type;
+allow disable_contaminant_detection disable_contaminant_detection_exec:file { entrypoint execute getattr map open read };

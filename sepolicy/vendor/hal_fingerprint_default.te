@@ -19,3 +19,5 @@ allow hal_fingerprint_default vendor_fingerprint_data_file:file create_file_perm
 allow hal_fingerprint_default vendor_misc_data_file:dir search;
 
 dontaudit hal_fingerprint_default default_android_service:service_manager add;
+
+dontaudit hal_fingerprint_default fwk_stats_service:service_manager find;

@@ -1,0 +1,2 @@
+allow stats_service_server gnss_manager:binder transfer;
+allow stats_service_server hal_light_default:binder transfer;

@@ -1,2 +1,14 @@
 binder_call(servicemanager, hal_graphics_composer_default)
 binder_call(servicemanager, hal_wlcservice)
+
+allow servicemanager dump_modem_log:binder { call transfer };
+allow servicemanager gnss_daemon:binder transfer;
+allow servicemanager gnss_manager:binder { call transfer };
+allow servicemanager hal_modem_logging_server:binder { call transfer };
+allow servicemanager hal_plat_security:binder call;
+allow servicemanager imagecodec_google:binder { call transfer };
+allow servicemanager imsmediahaldaemon:binder { call transfer };
+allow servicemanager intelligent_camera_server:binder { call transfer };
+allow servicemanager lbs_service:binder transfer;
+allow servicemanager md_rfs:binder { call transfer };
+allow servicemanager mtk_thinmd:binder { call transfer };

@@ -12,7 +12,6 @@ add_service(twoshay, twoshay_notification_service)
 
 binder_call(twoshay, ambience_hub_default)
 binder_call(twoshay, grilservice_app)
-binder_call(twoshay, hal_aidl_radio_ext)
 binder_call(twoshay, platform_app)
 binder_call(twoshay, stats_service_server)
 
@@ -31,3 +30,6 @@ allow twoshay twoshay:capability sys_nice;
 dontaudit twoshay boot_status_prop:file read;
 dontaudit twoshay self:capability2 block_suspend;
 dontaudit twoshay twoshay:capability dac_override;
+
+allow twoshay pixel_modem_app:binder { call transfer };
+allow twoshay pixel_modem_app:fd use;

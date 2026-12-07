@@ -1,18 +1,11 @@
 type dmd, domain;
 type dmd_exec, exec_type, file_type, vendor_file_type;
 
-add_service(dmd, hal_vendor_modem_logging_service)
-
-binder_call(dmd, modem_logging_control)
 binder_call(dmd, servicemanager)
-
-get_prop(dmd, vendor_persist_config_default_prop)
 
 init_daemon_domain(dmd)
 
-set_prop(dmd, vendor_diag_prop)
 set_prop(dmd, vendor_modem_prop)
-set_prop(dmd, vendor_slog_prop)
 
 allow dmd node:tcp_socket node_bind;
 allow dmd radio_device:chr_file rw_file_perms;

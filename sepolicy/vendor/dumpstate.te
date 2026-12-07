@@ -21,3 +21,12 @@ allow dumpstate twoshay_file_dump_service:service_manager find;
 dontaudit dumpstate hal_power_stats_vendor_service:service_manager find;
 dontaudit dumpstate intelligence_data_file:dir getattr;
 dontaudit dumpstate vendor_dmabuf_debugfs:file r_file_perms;
+
+typeattribute dumpstate hal_imagecodec_google_client;
+typeattribute dumpstate hal_shared_modem_platform_client;
+allow dumpstate hal_imagecodec_google:memfd_file { getattr map read write };
+allow dumpstate hal_shared_modem_platform:memfd_file { getattr map read write };
+allow dumpstate imagecodec_google:binder { call transfer };
+allow dumpstate imagecodec_google:fd use;
+dontaudit dumpstate gnss_manager:binder call;
+dontaudit dumpstate modem_logging:binder call;

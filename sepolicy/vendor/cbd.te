@@ -7,8 +7,6 @@ get_prop(cbd, telephony_modem_prop)
 init_daemon_domain(cbd)
 
 set_prop(cbd, telephony_modemtype_prop)
-set_prop(cbd, vendor_cbd_prop)
-set_prop(cbd, vendor_imssvc_prop)
 set_prop(cbd, vendor_modem_prop)
 set_prop(cbd, vendor_rild_prop)
 

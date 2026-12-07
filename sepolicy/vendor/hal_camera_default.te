@@ -16,7 +16,6 @@ add_service(hal_camera_default, vendor_intelligent_camera_hal_service)
 binder_call(hal_camera_default, edgetpu_app_server)
 binder_call(hal_camera_default, edgetpu_tachyon_server)
 binder_call(hal_camera_default, edgetpu_vendor_server)
-binder_call(hal_camera_default, hal_aidl_radio_ext)
 binder_call(hal_camera_default, mediacodec_google)
 binder_call(hal_camera_default, sensor_service_server)
 binder_call(hal_camera_default, stats_service_server)
@@ -68,3 +67,20 @@ allow hal_camera_default vendor_camera_data_file:file create_file_perms;
 dontaudit hal_camera_default shell_data_file:dir search;
 dontaudit hal_camera_default system_data_file:dir { read search write };
 dontaudit hal_camera_default system_userdir_file:dir { read search write };
+
+allow hal_camera_default edgetpu_tachyon_server:memfd_file { getattr map read write };
+allow hal_camera_default edgetpu_vendor_server:memfd_file { getattr map read write };
+allow hal_camera_default gpu_service:service_manager find;
+allow hal_camera_default gpuservice:binder { call transfer };
+allow hal_camera_default gpuservice:fd use;
+allow hal_camera_default hal_imagecodec_google_service:service_manager find;
+allow hal_camera_default hal_sensors_default:unix_stream_socket connectto;
+allow hal_camera_default imagecodec_google:binder { call transfer };
+allow hal_camera_default imagecodec_google:fd use;
+allow hal_camera_default self:memfd_file { create getattr map read write };
+allow hal_camera_default sensor_data_file:dir search;
+allow hal_camera_default sensor_data_file:sock_file write;
+allow hal_camera_default system_server:binder call;
+allow hal_camera_default system_server:fd use;
+dontaudit hal_camera_default system_data_file:dir { add_name create getattr open };
+dontaudit hal_camera_default system_data_file:file { create getattr open read write };

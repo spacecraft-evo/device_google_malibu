@@ -1,0 +1,3 @@
+allow edgetpu_app_server appdomain:memfd_file { getattr map read write };
+allow edgetpu_app_server edgetpu_vendor_server:memfd_file { getattr map read write };
+allow edgetpu_app_server google_camera_app:memfd_file { getattr map read write };

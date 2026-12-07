@@ -19,3 +19,5 @@ allow insmod-sh vendor_toolbox_exec:file execute_no_trans;
 
 dontaudit insmod-sh insmod-sh:key write;
 dontaudit insmod-sh proc_cmdline:file r_file_perms;
+
+allow insmod-sh debugfs_fwtp:dir search;

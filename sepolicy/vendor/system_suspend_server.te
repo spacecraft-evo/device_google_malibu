@@ -1,0 +1,2 @@
+allow system_suspend_server md_rfs:binder transfer;
+allow system_suspend_server mtk_thinmd:binder transfer;

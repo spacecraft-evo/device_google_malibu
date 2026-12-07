@@ -1,0 +1,8 @@
+type dump_firmware, domain, hal_dumpstate;
+type dump_firmware_exec, file_type, exec_type, vendor_file_type;
+allow dump_firmware dump_firmware_exec:file { entrypoint execute getattr map open read };
+allow dump_firmware dumpstate:fd use;
+allow dump_firmware dumpstate:fifo_file { getattr write };
+allow dump_firmware hal_dumpstate_default:fd use;
+allow dump_firmware hal_dumpstate_default:process sigchld;
+allow dump_firmware shell_data_file:file { getattr write };

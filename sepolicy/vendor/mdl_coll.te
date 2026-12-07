@@ -1,0 +1,18 @@
+type mdl_coll, domain, netdomain;
+type mdl_coll_exec, file_type, exec_type, vendor_file_type;
+allow mdl_coll init:unix_stream_socket connectto;
+allow mdl_coll mdl_coll_data_vendor_file:dir { add_name create getattr ioctl lock open read remove_name rename reparent rmdir search setattr watch watch_reads write };
+allow mdl_coll mdl_coll_data_vendor_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow mdl_coll mdl_coll_exec:file { entrypoint execute getattr map open read };
+allow mdl_coll mnt_vendor_file:dir search;
+allow mdl_coll mtk_wwan_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow mdl_coll property_socket:sock_file write;
+allow mdl_coll radio_vendor_data_file:dir { add_name create getattr ioctl lock open read remove_name rename reparent rmdir search setattr watch watch_reads write };
+allow mdl_coll radio_vendor_data_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow mdl_coll self:netlink_kobject_uevent_socket { bind create read setopt };
+allow mdl_coll serial_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow mdl_coll sysfs_modem:file { getattr ioctl lock map open read watch watch_reads };
+allow mdl_coll vendor_modem_prop:file { getattr map open read };
+allow mdl_coll vendor_mtk_mdl_coll_restart_type_prop:file { getattr map open read };
+allow mdl_coll vendor_mtk_mdl_coll_restart_type_prop:property_service set;
+allow mdl_coll vendor_mtk_tool_ipaddr_prop:file { getattr map open read };

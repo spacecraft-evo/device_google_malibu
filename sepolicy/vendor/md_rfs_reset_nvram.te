@@ -1,0 +1,3 @@
+type md_rfs_reset_nvram, domain;
+type md_rfs_reset_nvram_exec, file_type, exec_type, vendor_file_type;
+allow md_rfs_reset_nvram md_rfs_reset_nvram_exec:file { entrypoint execute getattr map open read };

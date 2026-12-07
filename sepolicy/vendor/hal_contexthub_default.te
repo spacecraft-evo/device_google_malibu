@@ -5,7 +5,6 @@ hal_client_domain(hal_contexthub_default, hal_graphics_allocator)
 
 hal_server_domain(hal_contexthub_default, hal_bluetooth_lpp)
 
-binder_call(hal_contexthub_default, hal_gnss_pixel)
 binder_call(hal_contexthub_default, hal_light_default)
 binder_call(hal_contexthub_default, hal_sensors_default)
 binder_call(hal_contexthub_default, hal_wifi_ext)
@@ -22,3 +21,5 @@ allow hal_contexthub_default hal_graphics_mapper_hwservice:hwservice_manager fin
 allow hal_contexthub_default hal_wifi_ext_service:service_manager find;
 allow hal_contexthub_default sysfs_aoc:dir search;
 allow hal_contexthub_default sysfs_aoc_boottime:file r_file_perms;
+
+allow hal_contexthub_default contexthub_shared_data_heap_device:chr_file { getattr ioctl lock map open read watch watch_reads };

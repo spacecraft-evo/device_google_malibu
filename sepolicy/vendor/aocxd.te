@@ -19,3 +19,18 @@ allow aocxd dumpstate:fd use;
 allow aocxd dumpstate:fifo_file write;
 allow aocxd self:global_capability_class_set sys_nice;
 allow aocxd sysfs_aoc:dir search;
+
+allow aocxd dmabuf_system_heap_device:chr_file { getattr ioctl lock map open read watch watch_reads };
+allow aocxd edgetpu_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow aocxd edgetpu_tachyon_server:binder { call transfer };
+allow aocxd edgetpu_tachyon_server:fd use;
+allow aocxd edgetpu_tachyon_server:memfd_file { getattr map read write };
+allow aocxd edgetpu_tachyon_service:service_manager find;
+allow aocxd fwk_stats_service:service_manager find;
+allow aocxd hal_graphics_allocator:memfd_file { getattr map read write };
+allow aocxd iif_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow aocxd traced:unix_stream_socket connectto;
+allow aocxd traced_producer_socket:sock_file write;
+allow aocxd vendor_edgetpu_runtime_prop:file { getattr map open read };
+allow aocxd vendor_tflite_delegate_prop:file { getattr map open read };
+hal_client_domain(aocxd, hal_graphics_allocator)

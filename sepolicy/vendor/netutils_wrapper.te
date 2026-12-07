@@ -5,3 +5,12 @@ allow netutils_wrapper pktrouter:packet_socket { read write };
 allow netutils_wrapper pktrouter:rawip_socket { read write };
 allow netutils_wrapper pktrouter:udp_socket { read write };
 allow netutils_wrapper pktrouter_device:chr_file rw_file_perms;
+
+allow netutils_wrapper mtk_wwan_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow netutils_wrapper radio_vendor_data_file:file append;
+allow netutils_wrapper rild:fd use;
+allow netutils_wrapper rild:fifo_file { append getattr ioctl lock map open read watch watch_reads write };
+allow netutils_wrapper rild:netlink_kobject_uevent_socket { read write };
+allow netutils_wrapper rild:process sigchld;
+allow netutils_wrapper rild:udp_socket { read write };
+allow netutils_wrapper rild:unix_stream_socket { read write };

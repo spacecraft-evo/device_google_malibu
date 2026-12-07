@@ -17,3 +17,9 @@ allow hal_plat_security priv_app:fd use;
 allow hal_plat_security tee_device:chr_file { ioctl open read write };
 
 dontaudit hal_plat_security default_android_service:service_manager add;
+
+allow hal_plat_security dmabuf_system_heap_device:chr_file { getattr lock map watch watch_reads };
+allow hal_plat_security priv_app_all:binder transfer;
+allow hal_plat_security priv_app_all:fd use;
+allow hal_plat_security priv_app_all:memfd_file { getattr map read write };
+allow hal_plat_security tee_device:chr_file { append getattr lock map watch watch_reads };

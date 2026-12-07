@@ -8,7 +8,6 @@ binder_use(modem_ml_svc_sit)
 get_prop(modem_ml_svc_sit, device_config_nnapi_native_prop)
 get_prop(modem_ml_svc_sit, hwservicemanager_prop)
 get_prop(modem_ml_svc_sit, nnapi_ext_deny_product_prop)
-get_prop(modem_ml_svc_sit, vendor_imssvc_prop)
 
 init_daemon_domain(modem_ml_svc_sit)
 

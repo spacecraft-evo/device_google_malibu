@@ -1,0 +1,7 @@
+allow connectivity_thermal_power_manager hal_wifi_ext:binder { call transfer };
+allow connectivity_thermal_power_manager hal_wifi_ext:fd use;
+allow connectivity_thermal_power_manager hal_wifi_ext_service:service_manager find;
+allow connectivity_thermal_power_manager init:unix_stream_socket connectto;
+allow connectivity_thermal_power_manager property_socket:sock_file write;
+allow connectivity_thermal_power_manager vendor_modem_prop:file { getattr map open read };
+allow connectivity_thermal_power_manager vendor_modem_prop:property_service set;

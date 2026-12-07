@@ -13,7 +13,6 @@ binder_call(hal_sensors_default, system_server)
 
 get_prop(hal_sensors_default, vendor_aoc_prop)
 get_prop(hal_sensors_default, vendor_chre_hal_prop)
-get_prop(hal_sensors_default, vendor_dynamic_sensor_prop)
 
 r_dir_file(hal_sensors_default, persist_camera_file)
 r_dir_file(hal_sensors_default, persist_sensor_reg_file)
@@ -45,3 +44,10 @@ allow hal_sensors_default sysfs_display:file r_file_perms;
 allow hal_sensors_default sysfs_leds:dir search;
 allow hal_sensors_default sysfs_leds:file rw_file_perms;
 allow hal_sensors_default sysfs_wlc:dir r_dir_perms;
+
+allow hal_sensors_default sysfs_charger_chip:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_sensors_default sysfs_charger_chip:file { getattr ioctl lock map open read watch watch_reads };
+allow hal_sensors_default sysfs_charger_chip:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow hal_sensors_default sysfs_typec:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_sensors_default sysfs_typec:file { getattr ioctl lock map open read watch watch_reads };
+allow hal_sensors_default sysfs_typec:lnk_file { getattr ioctl lock map open read watch watch_reads };

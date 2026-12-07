@@ -1,2 +1,4 @@
 allow con_monitor_app radio_vendor_data_file:dir rw_dir_perms;
 allow con_monitor_app radio_vendor_data_file:file create_file_perms;
+
+allow con_monitor_app system_server:binder transfer;
