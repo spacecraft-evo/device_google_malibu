@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Maps the device codename to the carrier config device family. -->
+    <array name="config_carrier_config_device_to_device_family_map">
+        <item>cubs:pixel2026</item>
+        <item>grizzly:pixel2026</item>
+        <item>kodiak:pixel2026</item>
+        <item>yogi:pixel2026</item>
+        <item>spacecraft:pixel2026</item>
+    </array>
+</resources>

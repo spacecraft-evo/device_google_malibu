@@ -1,7 +1,10 @@
 on init
-    wait /sys/devices/platform/11210000.usb/11210000.dwc3/driver 10
-    setprop sys.usb.controller "11210000.dwc3"
+    wait /sys/devices/platform/simple_usb_bus/a200000.usb3/a210000.dwc3/driver 10
+    setprop sys.usb.controller "a210000.dwc3"
     setprop sys.usb.configfs 1
+    # Restore for boot boost
+    write /sys/devices/platform/irm_gmc_freq/devfreq/irm_gmc_freq/vote_manager/powerhint_min_freq 0
+    write /sys/class/devfreq/dsu_target/vote_manager/powerhint_min_freq 0
 
 on init && property:ro.build.type=eng && property:ro.boot.mode=recovery
     start recovery-console

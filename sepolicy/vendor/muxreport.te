@@ -1,0 +1,8 @@
+type muxreport, domain;
+type muxreport_exec, file_type, exec_type, vendor_file_type;
+allow muxreport init:unix_stream_socket connectto;
+allow muxreport muxreport_exec:file { entrypoint execute getattr map open read };
+allow muxreport property_socket:sock_file write;
+allow muxreport sysfs_modem:file { append lock map open write };
+allow muxreport vendor_mtk_radio_prop:file { getattr map open read };
+allow muxreport vendor_mtk_radio_prop:property_service set;

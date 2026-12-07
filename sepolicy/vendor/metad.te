@@ -1,0 +1,13 @@
+type metad, domain, netdomain;
+type metad_exec, file_type, exec_type, vendor_file_type;
+allow metad init:unix_stream_socket connectto;
+allow metad metad_exec:file { entrypoint execute getattr map open read };
+allow metad mnt_vendor_file:dir search;
+allow metad mtk_wwan_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow metad property_socket:sock_file write;
+allow metad serial_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow metad vendor_meta_prop:file { getattr map open read };
+allow metad vendor_meta_prop:property_service set;
+allow metad vendor_mtk_radio_prop:file { getattr map open read };
+allow metad vendor_mtk_radio_prop:property_service set;
+allow metad vendor_mtk_tool_ipaddr_prop:file { getattr map open read };

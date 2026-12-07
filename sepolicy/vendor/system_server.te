@@ -1,9 +1,16 @@
 binder_call(system_server, battery_mitigation)
 binder_call(system_server, hal_camera_default)
+binder_call(system_server, hal_uwb_vendor_default)
 binder_call(system_server, pixelstats_vendor)
 
-allow system_server arm_mali_platform_service:service_manager find;
-allow system_server edgetpu_nnapi_service:service_manager find;
 allow system_server hal_battery_mitigation_service:service_manager find;
 
-dontaudit system_server vendor_public_lib_file:dir search;
+allow system_server con_monitor_app:binder { call transfer };
+allow system_server con_monitor_app:fd use;
+allow system_server gnss_daemon:binder { call transfer };
+allow system_server gnss_daemon:fd use;
+allow system_server hal_lbs_service:service_manager find;
+allow system_server hal_vendor_lbs_external_service:service_manager find;
+allow system_server lbs_service:binder { call transfer };
+allow system_server lbs_service:fd use;
+allow system_server vendor_gps_prop:file { getattr map open read };

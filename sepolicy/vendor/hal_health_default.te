@@ -1,16 +1,27 @@
 binder_call(hal_health_default, hal_wlcservice)
+binder_call(hal_health_default, stats_service_server)
 
 r_dir_file(hal_health_default, sysfs_scsi_devices_0000)
 
 set_prop(hal_health_default, vendor_battery_defender_prop)
-set_prop(hal_health_default, vendor_shutdown_prop)
 
 allow hal_health_default fwk_stats_service:service_manager find;
 allow hal_health_default mnt_vendor_file:dir search;
 allow hal_health_default persist_battery_file:dir rw_dir_perms;
 allow hal_health_default persist_battery_file:file create_file_perms;
 allow hal_health_default persist_file:dir search;
-allow hal_health_default sysfs_batteryinfo:file rw_file_perms;
-allow hal_health_default sysfs_scsi_devices_0000:file rw_file_perms;
+allow hal_health_default sysfs_batteryinfo:file write;
+allow hal_health_default sysfs_gcdd_dev_stat:file rw_file_perms;
 allow hal_health_default sysfs_typec:dir { open read search };
 allow hal_health_default sysfs_wlc:dir search;
+allow hal_health_default sysfs_wlc:file rw_file_perms;
+
+allow hal_health_default set_fg_model_exec:file entrypoint;
+allow hal_health_default sysfs_batteryinfo:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_health_default sysfs_batteryinfo:file { append getattr ioctl lock map open read watch watch_reads };
+allow hal_health_default sysfs_charger_chip:dir search;
+allow hal_health_default sysfs_charger_chip:file { append getattr ioctl lock map open read watch watch_reads write };
+allow hal_health_default vendor_battery_fg_prop:file { getattr map open read };
+allow hal_health_default vendor_battery_fg_prop:property_service set;
+allow hal_health_default vendor_shutdown_prop:file { getattr map open read };
+allow hal_health_default vendor_shutdown_prop:property_service set;

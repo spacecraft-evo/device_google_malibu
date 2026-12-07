@@ -1,0 +1,7 @@
+allow postinstall ctl_start_prop:file { getattr map open read };
+allow postinstall ctl_start_prop:property_service set;
+allow postinstall init:unix_stream_socket connectto;
+allow postinstall property_socket:sock_file write;
+allow postinstall vendor_nos_citadel_init_state:file { getattr map open read };
+allow postinstall vendor_nos_citadel_postinstall_state:file { getattr map open read };
+allow postinstall vendor_nos_citadel_updates_tried:file { getattr map open read };

@@ -10,7 +10,7 @@ include build/make/target/board/BoardConfigPixelCommon.mk
 
 # Include settings for 16k page size kernel if enabled.
 ifneq ($(wildcard $(TARGET_KERNEL_DIR)/16kb/),)
-include device/google/zumapro/BoardConfig-16k-common.mk
+include device/google/malibu/BoardConfig-16k-common.mk
 endif
 
 TARGET_ARCH := arm64
@@ -19,41 +19,52 @@ TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_VARIANT := cortex-a55
 
 BOARD_BOOTCONFIG += \
-    androidboot.boot_devices=13200000.ufs
+    androidboot.load_modules_parallel=performance \
+    androidboot.boot_devices=3c2d0000.ufs
 
 BOARD_KERNEL_CMDLINE += \
-    dyndbg=\"func alloc_contig_dump_pages +p\" \
-    earlycon=exynos4210,0x10870000 \
-    console=ttySAC0,115200 \
-    androidboot.console=ttySAC0 \
-    printk.devkmsg=on \
+    workqueue.power_efficient=1 \
+    f2fs.num_compress_pages=128 \
+    spmi_smartdv.load_sequential=1 \
+    regmap-goog-spmi.load_sequential=1 \
+    max77779_pmic.load_sequential=1 \
+    max77779_pmic_spmi.load_sequential=1 \
+    max77779_pmic_pinctrl.load_sequential=1 \
+    samsung_dma_heap.gcma_skip_heaps=gcma_camera_internal \
     cma_sysfs.experimental=Y \
-    cgroup.memory=nokmem \
+    init_on_alloc=0 \
+    init_on_free=1 \
     rcupdate.rcu_expedited=1 \
     rcu_nocbs=all \
     rcutree.enable_rcu_lazy \
     swiotlb=noforce \
     disable_dma32=on \
-    sysctl.kernel.sched_pelt_multiplier=4 \
     rodata=on \
+    sysctl.kernel.sched_pelt_multiplier=4 \
+    arm64.nomops \
+    aoc_core.aoc_panic_on_ssr_failure=1 \
+    aoc_core.aoc_enable_gsa_boot=1 \
+    ufs.async_probe=1 \
+    vs_drm.async_probe=1 \
+    gs_governor_dsulat.async_probe=1 \
     kasan=off \
     at24.write_timeout=100 \
     log_buf_len=1024K \
-    android_arch_task_struct_size=512
+    android_arch_task_struct_size=784
 
 TARGET_NO_BOOTLOADER := true
 BOARD_PREBUILT_BOOTIMAGE := $(wildcard $(TARGET_KERNEL_DIR)/boot.img)
 TARGET_NO_KERNEL := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
-TARGET_RECOVERY_WIPE := device/google/zumapro/conf/recovery.wipe
+TARGET_RECOVERY_WIPE := device/google/malibu/conf/recovery.wipe
 
 # This is the fstab file that will be included in the recovery image.  Note that
 # recovery doesn't care about the encryption settings, so it doesn't matter
 # whether we use the normal or the fips fstab here.
-TARGET_RECOVERY_FSTAB_GENRULE := gen_fstab.zumapro-sw-encrypt
+TARGET_RECOVERY_FSTAB_GENRULE := gen_fstab.malibu-sw-encrypt
 
-TARGET_RECOVERY_PIXEL_FORMAT := ABGR_8888
+TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 165
 TARGET_RECOVERY_UI_LIB := \
 	//hardware/google/pixel/recovery:librecovery_ui_pixel \
@@ -130,37 +141,45 @@ ifneq ($(WITH_AVB),true)
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 endif
 
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += \
+    --prop com.android.build.boot.os_version:$(PLATFORM_VERSION_LAST_STABLE) \
+    --prop com.android.build.boot.security_patch:$(BOOT_SECURITY_PATCH) \
+    --prop com.android.build.system.os_version:$(PLATFORM_VERSION_LAST_STABLE) \
+    --prop com.android.build.system.security_patch:$(PLATFORM_SECURITY_PATCH)
+
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 11796480000
 PRODUCT_FS_COMPRESSION := 1
 BOARD_FLASH_BLOCK_SIZE := 4096
 
+TARGET_RO_FILE_SYSTEM_TYPE ?= ext4
+
 # system.img
-BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := $(TARGET_RO_FILE_SYSTEM_TYPE)
 
 # product.img
-BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := $(TARGET_RO_FILE_SYSTEM_TYPE)
 TARGET_COPY_OUT_PRODUCT := product
 
 # system_ext.img
-BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := $(TARGET_RO_FILE_SYSTEM_TYPE)
 TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 
 # vendor.img
-BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := $(TARGET_RO_FILE_SYSTEM_TYPE)
 
 # vendor_dlkm.img
-BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := $(TARGET_RO_FILE_SYSTEM_TYPE)
 TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 
 # persist.img
 BOARD_PERSISTIMAGE_FILE_SYSTEM_TYPE := f2fs
 
-BOARD_SUPER_PARTITION_SIZE := 8531214336
+BOARD_SUPER_PARTITION_SIZE := 10737418240
 BOARD_SUPER_PARTITION_GROUPS := google_dynamic_partitions
 # Set size to BOARD_SUPER_PARTITION_SIZE - overhead (4MiB) (b/182237294)
-BOARD_GOOGLE_DYNAMIC_PARTITIONS_SIZE := 8527020032
+BOARD_GOOGLE_DYNAMIC_PARTITIONS_SIZE := 10733223936
 BOARD_GOOGLE_DYNAMIC_PARTITIONS_PARTITION_LIST := \
     system \
     system_dlkm \
@@ -170,14 +189,16 @@ BOARD_GOOGLE_DYNAMIC_PARTITIONS_PARTITION_LIST := \
     vendor_dlkm
 
 # Set error limit to BOARD_SUPER_PARTITON_SIZE - 500MB
-BOARD_SUPER_PARTITION_ERROR_LIMIT := 8006926336
+BOARD_SUPER_PARTITION_ERROR_LIMIT := 10213130240
 
 # Reserve space for gapps install
+ifeq ($(TARGET_RO_FILE_SYSTEM_TYPE),ext4)
 -include vendor/lineage/config/BoardConfigReservedSize.mk
+endif
 
 # Build a separate system_dlkm partition
 BOARD_USES_SYSTEM_DLKMIMAGE := true
-BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := $(TARGET_RO_FILE_SYSTEM_TYPE)
 TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
 
 # Device Tree
@@ -186,9 +207,6 @@ BOARD_PREBUILT_DTBIMAGE_DIR := $(TARGET_KERNEL_DIR)
 BOARD_PREBUILT_DTBOIMAGE := $(BOARD_PREBUILT_DTBIMAGE_DIR)/dtbo.img
 
 BOARD_USES_METADATA_PARTITION := true
-
-# exynos RIL
-ENABLE_VENDOR_RIL_SERVICE := true
 
 # Boot.img
 BOARD_RAMDISK_USE_LZ4     := true
@@ -217,19 +235,16 @@ KERNEL_MODULES := $(wildcard $(KERNEL_MODULE_DIR)/*.ko)
 BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_MODULE_DIR)/system_dlkm.modules.blocklist
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(KERNEL_MODULE_DIR)/vendor_dlkm.modules.blocklist
 
-# Prebuilt kernel modules that are *not* listed in vendor_kernel_boot.modules.load
-BOARD_PREBUILT_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES = fips140.ko
-BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD_EXTRA = $(foreach k,$(BOARD_PREBUILT_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES),$(if $(wildcard $(KERNEL_MODULE_DIR)/$(k)), $(k)))
+BOARD_DO_NOT_STRIP_RECOVERY_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_KERNEL_RAMDISK_MODULES := true
 
-# Kernel modules that are listed in vendor_kernel_boot.modules.load
-BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD_FILE := $(strip $(shell cat $(KERNEL_MODULE_DIR)/vendor_kernel_boot.modules.load))
-ifndef BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD_FILE
+BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULE_DIR)/vendor_kernel_boot.modules.load))
+ifndef BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD
 $(error vendor_kernel_boot.modules.load not found or empty)
 endif
-BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD := $(BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD_EXTRA)
-BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD += $(BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD_FILE)
-BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES := $(addprefix $(KERNEL_MODULE_DIR)/, $(BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD_EXTRA))
-BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES += $(addprefix $(KERNEL_MODULE_DIR)/, $(notdir $(BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD_FILE)))
+BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES := $(addprefix $(KERNEL_MODULE_DIR)/, $(notdir $(BOARD_VENDOR_KERNEL_RAMDISK_KERNEL_MODULES_LOAD)))
 
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_MODULE_DIR)/vendor_dlkm.modules.load))
 ifndef BOARD_VENDOR_KERNEL_MODULES_LOAD
@@ -248,20 +263,20 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
     hardware/google/pixel-sepolicy/googlebattery \
     hardware/google/pixel-sepolicy/input \
     hardware/google/pixel-sepolicy/powerstats \
-    device/google/zumapro/sepolicy/certificates \
-    device/google/zumapro/sepolicy/vendor
+    device/google/malibu/sepolicy/certificates \
+    device/google/malibu/sepolicy/vendor
 
 PRODUCT_PRIVATE_SEPOLICY_DIRS += \
-    device/google/zumapro/sepolicy/product/private
+    device/google/malibu/sepolicy/product/private
 
 PRODUCT_PUBLIC_SEPOLICY_DIRS += \
-    device/google/zumapro/sepolicy/product/public
+    device/google/malibu/sepolicy/product/public
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
-    device/google/zumapro/sepolicy/system_ext/private
+    device/google/malibu/sepolicy/system_ext/private
 
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
-    device/google/zumapro/sepolicy/system_ext/public
+    device/google/malibu/sepolicy/system_ext/public
 
 # Protected VM firmware
 BOARD_PVMFWIMAGE_PARTITION_SIZE := 0x00100000

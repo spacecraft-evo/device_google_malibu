@@ -1,0 +1,11 @@
+allow hal_light_default fwk_stats_service:service_manager find;
+allow hal_light_default hal_contexthub_default:binder call;
+allow hal_light_default hal_contexthub_default:fd use;
+allow hal_light_default hal_contexthub_service:service_manager find;
+allow hal_light_default hal_sensors_default:unix_stream_socket connectto;
+allow hal_light_default sensor_data_file:dir search;
+allow hal_light_default sensor_data_file:sock_file write;
+allow hal_light_default stats_service_server:binder { call transfer };
+allow hal_light_default stats_service_server:fd use;
+allow hal_light_default sysfs_ext_bst:file { append getattr ioctl lock map open read watch watch_reads write };
+allow hal_light_default vendor_chre_hal_prop:file { getattr map open read };

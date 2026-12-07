@@ -4,7 +4,7 @@
      SPDX-FileCopyrightText: The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<manifest version="9.0" type="device" target-level="8">
+<manifest version="9.0" type="device" target-level="202604">
     <hal format="aidl">
         <name>android.hardware.bluetooth</name>
         <fqname>IBluetoothHci/default</fqname>
@@ -27,41 +27,48 @@
         <fqname>IBootControl/default</fqname>
     </hal>
     <hal format="aidl">
-        <name>android.hardware.media.c2</name>
-        <version>2</version>
-        <fqname>IComponentStore/default1</fqname>
-    </hal>
-    <hal format="aidl">
-        <name>android.hardware.media.c2</name>
-        <version>2</version>
-        <fqname>IComponentStore/default</fqname>
-    </hal>
-    <hal format="aidl">
         <name>android.hardware.radio.config</name>
-        <version>3</version>
+        <version>5</version>
         <fqname>IRadioConfig/default</fqname>
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.data</name>
-        <version>3</version>
+        <version>5</version>
         <fqname>IRadioData/slot1</fqname>
         <fqname>IRadioData/slot2</fqname>
     </hal>
     <hal format="aidl">
+        <name>android.hardware.radio.ims</name>
+        <version>4</version>
+        <fqname>IRadioIms/slot1</fqname>
+        <fqname>IRadioIms/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>android.hardware.radio.ims.media</name>
+        <version>2</version>
+        <fqname>IImsMedia/default</fqname>
+    </hal>
+    <hal format="aidl">
         <name>android.hardware.radio.messaging</name>
-        <version>3</version>
+        <version>5</version>
         <fqname>IRadioMessaging/slot1</fqname>
         <fqname>IRadioMessaging/slot2</fqname>
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.modem</name>
-        <version>3</version>
+        <version>5</version>
+        <fqname>IRadioModem/imsSlot1</fqname>
+        <fqname>IRadioModem/imsSlot2</fqname>
+        <fqname>IRadioModem/se1</fqname>
+        <fqname>IRadioModem/se2</fqname>
         <fqname>IRadioModem/slot1</fqname>
         <fqname>IRadioModem/slot2</fqname>
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.network</name>
-        <version>3</version>
+        <version>5</version>
+        <fqname>IRadioNetwork/imsSlot1</fqname>
+        <fqname>IRadioNetwork/imsSlot2</fqname>
         <fqname>IRadioNetwork/slot1</fqname>
         <fqname>IRadioNetwork/slot2</fqname>
     </hal>
@@ -72,13 +79,19 @@
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.sim</name>
-        <version>3</version>
+        <version>5</version>
+        <fqname>IRadioSim/imsSlot1</fqname>
+        <fqname>IRadioSim/imsSlot2</fqname>
+        <fqname>IRadioSim/se1</fqname>
+        <fqname>IRadioSim/se2</fqname>
         <fqname>IRadioSim/slot1</fqname>
         <fqname>IRadioSim/slot2</fqname>
     </hal>
     <hal format="aidl">
         <name>android.hardware.radio.voice</name>
-        <version>3</version>
+        <version>5</version>
+        <fqname>IRadioVoice/imsSlot1</fqname>
+        <fqname>IRadioVoice/imsSlot2</fqname>
         <fqname>IRadioVoice/slot1</fqname>
         <fqname>IRadioVoice/slot2</fqname>
     </hal>
@@ -125,6 +138,7 @@
     </hal>
     <hal format="aidl">
         <name>hardware.google.ril_ext</name>
+        <version>2</version>
         <fqname>IRilExt/slot1</fqname>
         <fqname>IRilExt/slot2</fqname>
     </hal>
@@ -139,9 +153,61 @@
         <fqname>IBluetoothFinder/default</fqname>
         <fqname>IBluetoothSar/default</fqname>
     </hal>
-    <hal format="hidl">
-        <name>vendor.samsung_slsi.telephony.hardware.radioExternal</name>
-        <transport>hwbinder</transport>
-        <fqname>@1.1::IOemSlsiRadioExternal/rilExternal</fqname>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.data</name>
+        <version>3</version>
+        <fqname>IMtkRadioExData/slot1</fqname>
+        <fqname>IMtkRadioExData/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.dch</name>
+        <version>2</version>
+        <fqname>IMtkRadioExDc/slot1</fqname>
+        <fqname>IMtkRadioExDc/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.ims</name>
+        <version>3</version>
+        <fqname>IMtkRadioExIms/slot1</fqname>
+        <fqname>IMtkRadioExIms/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.messaging</name>
+        <fqname>IMtkRadioExMessaging/slot1</fqname>
+        <fqname>IMtkRadioExMessaging/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.modem</name>
+        <version>5</version>
+        <fqname>IMtkRadioExModem/slot1</fqname>
+        <fqname>IMtkRadioExModem/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.network</name>
+        <fqname>IMtkRadioExNetwork/slot1</fqname>
+        <fqname>IMtkRadioExNetwork/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.ntn</name>
+        <version>2</version>
+        <fqname>IMtkRadioExNtn/slot1</fqname>
+        <fqname>IMtkRadioExNtn/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.rcs</name>
+        <version>2</version>
+        <fqname>IMtkRadioExRcs/slot1</fqname>
+        <fqname>IMtkRadioExRcs/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.sim</name>
+        <version>2</version>
+        <fqname>IMtkRadioExSim/slot1</fqname>
+        <fqname>IMtkRadioExSim/slot2</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mtkradioex.voice</name>
+        <fqname>IMtkRadioExVoice/slot1</fqname>
+        <fqname>IMtkRadioExVoice/slot2</fqname>
     </hal>
 </manifest>

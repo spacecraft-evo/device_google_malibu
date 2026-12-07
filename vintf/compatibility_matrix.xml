@@ -30,11 +30,11 @@
         </interface>
     </hal>
     <hal format="hidl">
-        <name>android.hardware.graphics.composer</name>
-        <version>2.1</version>
+        <name>android.hidl.manager</name>
+        <version>1.0</version>
         <interface>
-            <name>IComposer</name>
-            <instance>vr</instance>
+            <name>IServiceManager</name>
+            <instance>default</instance>
         </interface>
     </hal>
     <hal format="hidl">
@@ -43,14 +43,6 @@
         <interface>
             <name>IAllocator</name>
             <instance>ashmem</instance>
-        </interface>
-    </hal>
-    <hal format="hidl">
-        <name>android.hidl.manager</name>
-        <version>1.0</version>
-        <interface>
-            <name>IServiceManager</name>
-            <instance>default</instance>
         </interface>
     </hal>
     <hal format="hidl">

@@ -1,0 +1,10 @@
+type mtk_remotefsd, domain;
+type mtk_remotefsd_exec, file_type, exec_type, vendor_file_type;
+allow mtk_remotefsd mtk_remotefsd_exec:file { entrypoint execute getattr map open read };
+allow mtk_remotefsd mtk_wwan_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow mtk_remotefsd radio_vendor_data_file:dir { add_name create getattr ioctl lock open read remove_name rename reparent rmdir search setattr watch watch_reads write };
+allow mtk_remotefsd radio_vendor_data_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow mtk_remotefsd self:netlink_kobject_uevent_socket { bind create read setopt };
+allow mtk_remotefsd vendor_gps_file:dir { add_name create getattr ioctl lock open read remove_name rename reparent rmdir search setattr watch watch_reads write };
+allow mtk_remotefsd vendor_gps_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+dontaudit mtk_remotefsd self:capability net_admin;

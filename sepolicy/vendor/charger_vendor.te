@@ -1,10 +1,15 @@
 set_prop(charger_vendor, vendor_battery_defender_prop)
 
 allow charger_vendor mnt_vendor_file:dir search;
-allow charger_vendor persist_battery_file:dir search;
-allow charger_vendor persist_battery_file:file rw_file_perms;
 allow charger_vendor persist_file:dir search;
-allow charger_vendor sysfs_batteryinfo:file w_file_perms;
+allow charger_vendor sysfs_batteryinfo:file write;
 allow charger_vendor sysfs_scsi_devices_0000:file r_file_perms;
+allow charger_vendor sysfs_wlc:file r_file_perms;
 
-dontaudit charger_vendor default_prop:file r_file_perms;
+dontaudit charger_vendor default_prop:file read;
+
+allow charger_vendor persist_battery_file:dir search;
+allow charger_vendor persist_battery_file:file { append getattr ioctl lock map open read watch watch_reads write };
+allow charger_vendor sysfs_batteryinfo:file { append lock map open };
+allow charger_vendor sysfs_charger_chip:file { getattr ioctl lock map open read watch watch_reads };
+allow charger_vendor sysfs_gcdd_dev_stat:file { append getattr ioctl lock map open read watch watch_reads write };

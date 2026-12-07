@@ -12,8 +12,6 @@ allow hal_bootctl_default ufs_bsg_device:chr_file { ioctl open read write };
 
 allowxperm hal_bootctl_default ufs_bsg_device:chr_file ioctl SG_IO;
 
-dontaudit hal_bootctl_default hal_bootctl_default:capability dac_override;
-
 recovery_only(`
 allow hal_bootctl_default rootfs:dir r_dir_perms;
 ')

@@ -1,0 +1,3 @@
+type modem_checker, domain;
+type modem_checker_exec, file_type, exec_type, vendor_file_type;
+allow modem_checker modem_checker_exec:file { entrypoint execute getattr map open read };

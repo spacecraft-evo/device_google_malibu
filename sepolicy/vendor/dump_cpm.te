@@ -1,0 +1,10 @@
+type dump_cpm, domain, hal_dumpstate;
+type dump_cpm_exec, file_type, exec_type, vendor_file_type;
+allow dump_cpm dump_cpm_exec:file { entrypoint execute getattr map open read };
+allow dump_cpm dumpstate:fd use;
+allow dump_cpm dumpstate:fifo_file { getattr write };
+allow dump_cpm hal_dumpstate_default:fd use;
+allow dump_cpm hal_dumpstate_default:process sigchld;
+allow dump_cpm shell_data_file:file { getattr write };
+allow dump_cpm sysfs_cpm:dir { getattr ioctl lock open read search watch watch_reads };
+allow dump_cpm sysfs_cpm:file { getattr ioctl lock map open read watch watch_reads };

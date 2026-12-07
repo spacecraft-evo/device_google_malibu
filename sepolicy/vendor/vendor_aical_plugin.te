@@ -1,0 +1,7 @@
+type vendor_aical_plugin, domain;
+type vendor_aical_plugin_exec, file_type, exec_type, vendor_file_type;
+allow vendor_aical_plugin hal_graphics_composer_default:fd use;
+allow vendor_aical_plugin hal_graphics_composer_default:fifo_file { append getattr ioctl lock map open read watch watch_reads write };
+allow vendor_aical_plugin hal_graphics_composer_default:process sigchld;
+allow vendor_aical_plugin sysfs_display:file read;
+allow vendor_aical_plugin vendor_aical_plugin_exec:file { entrypoint execute getattr map open read };

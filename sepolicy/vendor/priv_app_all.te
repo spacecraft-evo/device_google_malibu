@@ -1,3 +1,11 @@
 allow priv_app_all edgetpu_app_service:service_manager find;
 allow priv_app_all edgetpu_device:chr_file { getattr ioctl map read write };
 allow priv_app_all edgetpu_nnapi_service:service_manager find;
+allow priv_app_all iif_device:chr_file { ioctl open read write };
+
+allow priv_app_all hal_plat_security:binder { call transfer };
+allow priv_app_all hal_plat_security:fd use;
+allow priv_app_all hal_plat_security_service:service_manager find;
+allow priv_app_all intelligence_data_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow priv_app_all intelligence_data_file:file { getattr ioctl lock map open read watch watch_reads };
+allow priv_app_all proc_version:file { getattr open };

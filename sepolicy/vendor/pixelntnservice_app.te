@@ -1,1 +1,1 @@
-dontaudit pixelntnservice_app radio_service:service_manager find;
+dontaudit pixelntnservice_app app_function_service:service_manager find;

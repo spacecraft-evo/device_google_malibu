@@ -1,0 +1,8 @@
+type modem_logging, domain, halserverdomain, hal_modem_logging, hal_modem_logging_server;
+type modem_logging_exec, file_type, exec_type, vendor_file_type;
+allow modem_logging mdl_coll:unix_stream_socket connectto;
+allow modem_logging modem_logging_exec:file { entrypoint execute getattr map open read };
+allow modem_logging pixel_modem_app:binder transfer;
+allow modem_logging vendor_modem_prop:file { getattr map open read };
+dontaudit modem_logging dumpstate:fd use;
+dontaudit modem_logging dumpstate:fifo_file write;

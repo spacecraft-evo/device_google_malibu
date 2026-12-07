@@ -1,11 +1,19 @@
-binder_call(hal_gnss_default, gnssd)
-binder_call(hal_gnss_default, hal_gnss_pixel)
 
 get_prop(hal_gnss_default, vendor_gps_prop)
 
 allow hal_gnss_default fwk_sensor_service:service_manager find;
-allow hal_gnss_default gnssd:unix_stream_socket connectto;
-allow hal_gnss_default sysfs_gps:file rw_file_perms;
+allow hal_gnss_default sysfs_gcdd_dev_stat:file rw_file_perms;
 allow hal_gnss_default vendor_gps_file:dir create_dir_perms;
 allow hal_gnss_default vendor_gps_file:fifo_file create_file_perms;
 allow hal_gnss_default vendor_gps_file:file create_file_perms;
+
+allow hal_gnss_default gnss_daemon:unix_dgram_socket sendto;
+allow hal_gnss_default gnss_manager:binder { call transfer };
+allow hal_gnss_default gnss_manager:fd use;
+allow hal_gnss_default gnss_manager_service:service_manager find;
+allow hal_gnss_default hal_lbs_service:service_manager { add find };
+allow hal_gnss_default hal_vendor_lbs_external_service:service_manager find;
+allow hal_gnss_default lbs_service:binder { call transfer };
+allow hal_gnss_default proc_interrupts:file { getattr ioctl lock map open read watch watch_reads };
+allow hal_gnss_default self:capability2 wake_alarm;
+allow hal_gnss_default sscoredump_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };

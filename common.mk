@@ -16,19 +16,21 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     misc_writer
 
-TARGET_BOARD_PLATFORM := zumapro
+TARGET_BOARD_PLATFORM := malibu
+
+TARGET_RO_FILE_SYSTEM_TYPE ?= ext4
 
 AB_OTA_POSTINSTALL_CONFIG += \
 	RUN_POSTINSTALL_system=true \
 	POSTINSTALL_PATH_system=system/bin/otapreopt_script \
-	FILESYSTEM_TYPE_system=ext4 \
+	FILESYSTEM_TYPE_system=$(TARGET_RO_FILE_SYSTEM_TYPE) \
 POSTINSTALL_OPTIONAL_system=true
 
 PRODUCT_SOONG_NAMESPACES += \
 	hardware/google/av \
 	hardware/google/interfaces \
 	hardware/google/pixel \
-	device/google/zumapro
+	device/google/malibu
 
 # Set the environment variable to switch the Keymint HAL service to Rust
 TRUSTY_KEYMINT_IMPL := rust
@@ -49,24 +51,7 @@ PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.software.vulkan.deqp.level-2026-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml \
 	frameworks/native/data/etc/android.software.opengles.deqp.level-2026-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level.xml
 
-PRODUCT_SHIPPING_API_LEVEL := $(SHIPPING_API_LEVEL)
-
-# VINTF
-ifeq ($(PRODUCT_SHIPPING_API_LEVEL),35)
-DEVICE_MANIFEST_FILE += \
-    device/google/zumapro/vintf/manifest_202404.xml
-DEVICE_MATRIX_FILE += \
-    device/google/zumapro/vintf/compatibility_matrix_202404.xml
-DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += \
-    device/google/zumapro/vintf/device_framework_matrix_product_202404.xml
-else
-DEVICE_MANIFEST_FILE += \
-    device/google/zumapro/vintf/manifest.xml
-DEVICE_MATRIX_FILE += \
-    device/google/zumapro/vintf/compatibility_matrix.xml
-DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += \
-    device/google/zumapro/vintf/device_framework_matrix_product.xml
-endif
+PRODUCT_SHIPPING_API_LEVEL := 37
 
 # Enforce the Product interface
 PRODUCT_PRODUCT_VNDK_VERSION := current
@@ -74,34 +59,27 @@ PRODUCT_ENFORCE_PRODUCT_PARTITION_INTERFACE := true
 
 # Init files
 ifeq (true,$(filter $(TARGET_BOOTS_16K) $(PRODUCT_16K_DEVELOPER_OPTION),true))
-PRODUCT_COPY_FILES += \
-	device/google/zumapro/conf/init.efs.16k.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.efs.rc \
-	device/google/zumapro/conf/fstab.efs.from_data:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.efs.from_data
-
 PRODUCT_PACKAGES += fsck.f2fs.vendor
-else
-PRODUCT_COPY_FILES += \
-	device/google/zumapro/conf/init.efs.4k.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.efs.rc
 endif
 
 # Recovery files
 PRODUCT_COPY_FILES += \
-	device/google/zumapro/conf/init.recovery.device.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.zumapro.rc
+	device/google/malibu/conf/init.recovery.device.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.malibu.rc
 
 # Fstab files
 ifeq (true,$(TARGET_BOOTS_16K))
 PRODUCT_SOONG_NAMESPACES += \
-        device/google/zumapro/conf/fs-16kb
+        device/google/malibu/conf/fs-16kb
 else
 PRODUCT_SOONG_NAMESPACES += \
-        device/google/zumapro/conf/f2fs
+        device/google/malibu/conf/f2fs
 endif
 
 PRODUCT_PACKAGES += \
-	fstab.zumapro \
-	fstab.zumapro.vendor_ramdisk \
-	fstab.zumapro-fips \
-	fstab.zumapro-fips.vendor_ramdisk
+	fstab.malibu \
+	fstab.malibu.vendor_ramdisk \
+	fstab.malibu-fips \
+	fstab.malibu-fips.vendor_ramdisk
 
 # Insmod config files
 PRODUCT_COPY_FILES += \
@@ -141,7 +119,8 @@ PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml
 
 # Add sensor HAL AIDL product packages
-PRODUCT_PACKAGES += android.hardware.sensors-service.multihal
+PRODUCT_PACKAGES += android.hardware.sensors-service.multihal \
+	init.malibu.sensors.rc
 
 # MIDI feature
 PRODUCT_COPY_FILES += \
@@ -155,10 +134,6 @@ include hardware/google/pixel/rebalance_interrupts/rebalance_interrupts.mk
 # Camera
 PRODUCT_SOONG_NAMESPACES += \
     hardware/google/camera
-
-# Storage health HAL
-PRODUCT_PACKAGES += \
-	android.hardware.health.storage-service.default
 
 # storage pixelstats
 -include hardware/google/pixel/pixelstats/device.mk
@@ -225,7 +200,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
 # Use /product/etc/fstab.postinstall to mount system_other
 PRODUCT_COPY_FILES += \
-	device/google/zumapro/conf/fstab.ro.postinstall:$(TARGET_COPY_OUT_PRODUCT)/etc/fstab.postinstall
+	device/google/malibu/conf/fstab.ro.postinstall:$(TARGET_COPY_OUT_PRODUCT)/etc/fstab.postinstall
 
 # fastbootd
 PRODUCT_PACKAGES += \
@@ -236,11 +211,18 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
 	Iwlan
 
+# IMS
+PRODUCT_PACKAGES += \
+	GbaService \
+	ImsStack \
+	privapp_permissions_com.android.imsstack \
+	sysconfig_com.android.imsstack
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 
 PRODUCT_COPY_FILES += \
-	device/google/zumapro/default-permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions.xml \
-	device/google/zumapro/component-overrides.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sysconfig/component-overrides.xml \
+	device/google/malibu/default-permissions.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions.xml \
+	device/google/malibu/component-overrides.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sysconfig/component-overrides.xml \
 	frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml \
 
 # Audio
@@ -283,8 +265,7 @@ include hardware/google/pixel/wifi_ext/device.mk
 
 # Keymint configuration
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml \
-    frameworks/native/data/etc/android.hardware.device_unique_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.device_unique_attestation.xml
+    frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml
 
 # Hardware Info Collection
 include hardware/google/pixel/HardwareInfo/HardwareInfo.mk
@@ -298,7 +279,7 @@ PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := true
 
 # AiAi Config
 PRODUCT_COPY_FILES += \
-    device/google/zumapro/allowlist_com.google.android.as.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/allowlist_com.google.android.as.xml
+    device/google/malibu/allowlist_com.google.android.as.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/allowlist_com.google.android.as.xml
 
 # Android Verified Boot
 PRODUCT_COPY_FILES += \
@@ -339,7 +320,7 @@ $(call soong_config_set_bool,lineage_health,charging_control_supports_toggle,fal
 
 # Linker config
 PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
-    device/google/zumapro/linker.config.json
+    device/google/malibu/linker.config.json
 
 # NFC
 PRODUCT_COPY_FILES += \
@@ -350,14 +331,15 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml
 
 PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.st
+    android.hardware.nfc2-service.st
 
 # Overlays
 PRODUCT_PACKAGES += \
-    DMServiceOverlayProductZumapro \
+    AmbientCueOverlay \
+    DMServiceOverlayProductMalibu \
     EuiccSupportPixelOverlay \
-    FrameworkResOverlayProductZumapro \
-    FrameworkResOverlayVendorZumapro \
+    FrameworkResOverlayProductMalibu \
+    FrameworkResOverlayVendorMalibu \
     GazeOverlay \
     GlanceableHubConfigOverlay \
     GlanceableHubSettingsConfigOverlay \
@@ -365,40 +347,39 @@ PRODUCT_PACKAGES += \
     GlanceableHubSysuiConfigOverlay \
     GoogleConfigOverlay \
     GooglePermissionControllerSafetyCenterOverlay \
+    ImsStackOverlayProductMalibu \
     PixelConfigOverlay2019 \
     PixelConfigOverlay2021 \
     PixelConfigOverlayCommon \
-    PixelConnectivityOverlay2024 \
-    PixelDisplayServiceOverlayProductZumapro \
+    PixelConnectivityOverlay2026 \
+    PixelDisplayServiceOverlayProductMalibu \
+    PixelImsMediaServiceOverlayProductMalibu \
     PixelNfcOverlayCommon \
+    PixelNfcOverlayMalibu \
     PixelTetheringOverlay2021 \
-    PixelWifiOverlay2025_M26Zumapro \
-    SafetyRegulatoryInfoOverlayProductZumapro \
-    SettingsGoogleOverlayProductZumapro \
-    SettingsGoogleOverlayVendorZumapro \
-    SettingsProviderOverlayProductZumapro \
-    SettingsProviderOverlayVendorZumapro \
-    ShannonImsOverlayProductZumapro \
-    SystemUIGoogleOverlayProductZumapro \
-    SystemUIGoogleOverlayVendorZumapro \
-    TeleServiceOverlayProductZumapro \
-    TeleServiceOverlayVendorZumapro \
-    TelephonyProviderOverlayProductZumapro
+    PixelWifiOverlay2026Malibu \
+    RilExtOverlayVendorMalibu \
+    SafetyRegulatoryInfoOverlayProductMalibu \
+    SettingsGoogleOverlayProductMalibu \
+    SettingsProviderOverlayProductMalibu \
+    SettingsProviderOverlayVendorMalibu \
+    SystemUIGoogleOverlayProductMalibu \
+    SystemUIGoogleOverlayVendorMalibu \
+    TeleServiceOverlayProductMalibu \
+    TeleServiceOverlayVendorMalibu \
+    TelephonyProviderOverlayProductMalibu \
+    TerminalOverlay
 
 PRODUCT_PACKAGES += \
-    FrameworkResOverlayLineageZumapro \
-    LineageSdkOverlayZumapro \
-    SettingsOverlayZumapro \
-    SimpleDeviceConfigOverlayZumapro
-
-# Parts
-PRODUCT_PACKAGES += \
-    GoogleParts
+    FrameworkResOverlayLineageMalibu \
+    LineageSdkOverlayMalibu \
+    SettingsOverlayMalibu \
+    SimpleDeviceConfigOverlayMalibu
 
 # Properties
-TARGET_PRODUCT_PROP += device/google/zumapro/product.prop
-TARGET_SYSTEM_EXT_PROP += device/google/zumapro/system_ext.prop
-TARGET_VENDOR_PROP += device/google/zumapro/vendor.prop
+TARGET_PRODUCT_PROP += device/google/malibu/product.prop
+TARGET_SYSTEM_EXT_PROP += device/google/malibu/system_ext.prop
+TARGET_VENDOR_PROP += device/google/malibu/vendor.prop
 
 # SecureElement
 PRODUCT_COPY_FILES += \
@@ -418,6 +399,14 @@ PRODUCT_COPY_FILES += \
 
 # Touch
 include hardware/google/pixel/touch/device.mk
+
+# VINTF
+DEVICE_MANIFEST_FILE += \
+    device/google/malibu/vintf/manifest.xml
+DEVICE_MATRIX_FILE += \
+    device/google/malibu/vintf/compatibility_matrix.xml
+DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += \
+    device/google/malibu/vintf/device_framework_matrix_product.xml
 
 # ZRAM writeback
 include hardware/google/pixel/mm/device_gki.mk

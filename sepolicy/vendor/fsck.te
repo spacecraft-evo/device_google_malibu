@@ -5,3 +5,5 @@ allow fsck persist_block_device:blk_file rw_file_perms;
 allow fsck sysfs_scsi_devices_0000:dir r_dir_perms;
 allow fsck sysfs_scsi_devices_0000:file r_file_perms;
 allow fsck userdata_exp_block_device:blk_file rw_file_perms;
+
+allow fsck modemdp_block_device:blk_file { append getattr ioctl lock map open read watch watch_reads write };

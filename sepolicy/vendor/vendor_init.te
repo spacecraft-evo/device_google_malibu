@@ -9,14 +9,11 @@ get_prop(vendor_init, vendor_zram_nr_tags_prop)
 
 set_prop(vendor_init, logpersistd_logging_prop)
 set_prop(vendor_init, telephony_modemtype_prop)
-set_prop(vendor_init, vendor_arm_runtime_option_prop)
 set_prop(vendor_init, vendor_audio_prop)
 set_prop(vendor_init, vendor_audio_prop_restricted)
 set_prop(vendor_init, vendor_battery_defender_prop)
 set_prop(vendor_init, vendor_brownout_reason_prop)
 set_prop(vendor_init, vendor_camera_prop)
-set_prop(vendor_init, vendor_carrier_prop)
-set_prop(vendor_init, vendor_cbd_prop)
 set_prop(vendor_init, vendor_display_prop)
 set_prop(vendor_init, vendor_fingerprint_prop)
 set_prop(vendor_init, vendor_gps_prop)
@@ -29,23 +26,26 @@ set_prop(vendor_init, vendor_persist_prop)
 set_prop(vendor_init, vendor_plat_security_prop)
 set_prop(vendor_init, vendor_rild_prop)
 set_prop(vendor_init, vendor_secure_element_prop)
-set_prop(vendor_init, vendor_slog_prop)
 set_prop(vendor_init, vendor_ssrdump_prop)
 set_prop(vendor_init, vendor_thermal_prop)
 set_prop(vendor_init, vendor_usb_config_prop)
 
-allow vendor_init bootdevice_sysdev:file create_file_perms;
 allow vendor_init modem_img_file:filesystem getattr;
 allow vendor_init proc_compaction_proactiveness:file w_file_perms;
 allow vendor_init proc_dirty:file w_file_perms;
 allow vendor_init proc_percpu_pagelist_high_fraction:file w_file_perms;
 allow vendor_init proc_sched:file w_file_perms;
+allow vendor_init proc_vendor_sched:file w_file_perms;
 allow vendor_init proc_watermark_scale_factor:file w_file_perms;
 allow vendor_init sg_device:chr_file r_file_perms;
 allow vendor_init tee_data_file:lnk_file read;
 allow vendor_init thermal_link_device:dir r_dir_perms;
 allow vendor_init thermal_link_device:lnk_file r_file_perms;
 
+allow vendor_init modem_debug_policy_file:filesystem { getattr relabelto };
+allow vendor_init proc_tmi_log:file getattr;
+allow vendor_init proc_tmi_log:lnk_file getattr;
+allow vendor_init vendor_mtk_radio_prop:file { getattr map open read };
+allow vendor_init vendor_mtk_radio_prop:property_service set;
 dontaudit vendor_init debugfs_trace_marker:file getattr;
-dontaudit vendor_init default_prop:property_service set;
-dontaudit vendor_init vendor_gps_prop:property_service set;
+dontaudit vendor_init debugfs_tracing_instances:file create;

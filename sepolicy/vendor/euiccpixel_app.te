@@ -1,3 +1,5 @@
+get_prop(euiccpixel_app, dck_prop)
+
 set_prop(euiccpixel_app, vendor_modem_prop)
 set_prop(euiccpixel_app, vendor_secure_element_prop)
 

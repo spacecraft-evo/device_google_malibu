@@ -1,4 +1,4 @@
-type connectivity_thermal_power_manager, coredomain, domain, system_suspend_internal_server;
+typeattribute connectivity_thermal_power_manager coredomain, system_suspend_internal_server;
 
 app_domain(connectivity_thermal_power_manager)
 

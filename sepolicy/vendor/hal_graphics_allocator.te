@@ -1,0 +1,2 @@
+allow hal_graphics_allocator aocxd:memfd_file { getattr map read write };
+allow hal_graphics_allocator imagecodec_google:memfd_file { getattr map read write };

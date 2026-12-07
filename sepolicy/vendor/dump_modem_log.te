@@ -1,0 +1,15 @@
+type dump_modem_log, domain, halclientdomain, hal_dumpstate, hal_modem_logging_client;
+type dump_modem_log_exec, file_type, exec_type, vendor_file_type;
+allow dump_modem_log dump_modem_log_exec:file { entrypoint execute getattr map open read };
+allow dump_modem_log dumpstate:fd use;
+allow dump_modem_log dumpstate:fifo_file { getattr write };
+allow dump_modem_log hal_dumpstate_default:fd use;
+allow dump_modem_log hal_dumpstate_default:process sigchld;
+allow dump_modem_log hal_modem_logging:memfd_file { getattr map read write };
+allow dump_modem_log mdl_coll_data_vendor_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow dump_modem_log mdl_coll_data_vendor_file:file { getattr ioctl lock map open read watch watch_reads };
+allow dump_modem_log radio_vendor_data_file:dir { add_name create getattr ioctl lock open read remove_name rename reparent rmdir search setattr watch watch_reads write };
+allow dump_modem_log radio_vendor_data_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };
+allow dump_modem_log servicemanager:binder { call transfer };
+allow dump_modem_log shell_data_file:file { getattr write };
+allow dump_modem_log vendor_modem_prop:file { getattr map open read };

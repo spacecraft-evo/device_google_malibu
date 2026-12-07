@@ -54,6 +54,7 @@ allow hal_audio_default fwk_sensor_hwservice:hwservice_manager find;
 allow hal_audio_default fwk_stats_service:service_manager find;
 allow hal_audio_default hal_battery_mitigation_service:service_manager find;
 allow hal_audio_default hal_codec2_service:service_manager find;
+allow hal_audio_default iif_device:chr_file rw_file_perms;
 allow hal_audio_default media_quality_service:service_manager find;
 allow hal_audio_default mediametrics_service:service_manager find;
 allow hal_audio_default mediaserver_service:service_manager find;
@@ -66,4 +67,6 @@ allow hal_audio_default sysfs_extcon:file r_file_perms;
 allow hal_audio_default sysfs_pixelstats:file rw_file_perms;
 allow hal_audio_default vendor_usb_debugfs:dir search;
 
-dontaudit hal_audio_default bluetooth_prop:file read;
+allow hal_audio_default edgetpu_tachyon_server:memfd_file { getattr map read write };
+allow hal_audio_default edgetpu_vendor_server:memfd_file { getattr map read write };
+allow hal_audio_default self:memfd_file { create getattr map read write };

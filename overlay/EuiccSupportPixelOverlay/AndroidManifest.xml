@@ -4,7 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="com.google.euiccpixel.overlay.zumapro">
+          package="com.google.euiccpixel.overlay.malibu">
     <overlay android:targetPackage="com.google.euiccpixel"
              android:isStatic="true"
              android:priority="0" />

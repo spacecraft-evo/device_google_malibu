@@ -1,4 +1,7 @@
 get_prop(shell, vendor_intelligence_prop)
 
-dontaudit shell sysfs:file getattr;
 dontaudit shell sysfs_wlc:dir search;
+
+allow shell imagecodec_google:binder { call transfer };
+allow shell imagecodec_google:fd use;
+allow shell vendor_modem_info_prop:file { getattr map open read };

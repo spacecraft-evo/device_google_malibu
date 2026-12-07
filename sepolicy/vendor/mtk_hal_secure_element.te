@@ -1,0 +1,7 @@
+type mtk_hal_secure_element, domain, halserverdomain, hal_secure_element, hal_secure_element_server;
+type mtk_hal_secure_element_exec, file_type, exec_type, vendor_file_type;
+allow mtk_hal_secure_element hal_vendor_radio_external_service:service_manager find;
+allow mtk_hal_secure_element mtk_hal_secure_element_exec:file { entrypoint execute getattr map open read };
+allow mtk_hal_secure_element radio_control_prop:file { getattr map open read };
+allow mtk_hal_secure_element rild:binder { call transfer };
+allow mtk_hal_secure_element rild:fd use;

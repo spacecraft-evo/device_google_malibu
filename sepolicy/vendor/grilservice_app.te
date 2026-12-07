@@ -1,34 +1,41 @@
 hal_client_domain(grilservice_app, hal_power_stats)
 
 binder_call(grilservice_app, hal_audio_default)
-binder_call(grilservice_app, hal_audiometricext_default)
 binder_call(grilservice_app, hal_bluetooth_btlinux)
 binder_call(grilservice_app, hal_wifi_ext)
 binder_call(grilservice_app, rild)
+binder_call(grilservice_app, sconed)
 binder_call(grilservice_app, twoshay)
 
-get_prop(grilservice_app, telephony_modemtype_prop)
+r_dir_file(grilservice_app, sysfs_irq)
 
 set_prop(grilservice_app, vendor_logger_prop)
 set_prop(grilservice_app, vendor_modem_prop)
 
-allow grilservice_app app_api_service:service_manager find;
+allow grilservice_app activity_service:service_manager find;
+allow grilservice_app connectivity_service:service_manager find;
+allow grilservice_app content_capture_service:service_manager find;
+allow grilservice_app display_service:service_manager find;
+allow grilservice_app gpu_service:service_manager find;
 allow grilservice_app gril_antenna_tuning_service:service_manager find;
 allow grilservice_app hal_audio_ext_service:service_manager find;
 allow grilservice_app hal_audiometricext_hwservice:hwservice_manager find;
 allow grilservice_app hal_bluetooth_coexistence_hwservice:hwservice_manager find;
 allow grilservice_app hal_bluetooth_coexistence_service:service_manager find;
-allow grilservice_app hal_exynos_rild_hwservice:hwservice_manager find;
 allow grilservice_app hal_radio_ext_service:service_manager find;
-allow grilservice_app hal_radioext_hwservice:hwservice_manager find;
 allow grilservice_app hal_vendor_radio_external_service:service_manager find;
 allow grilservice_app hal_wifi_ext_hwservice:hwservice_manager find;
 allow grilservice_app hal_wifi_ext_service:service_manager find;
+allow grilservice_app netstats_service:service_manager find;
+allow grilservice_app network_management_service:service_manager find;
 allow grilservice_app radio_service:service_manager find;
-allow grilservice_app radio_vendor_data_file:dir create_dir_perms;
-allow grilservice_app radio_vendor_data_file:file create_file_perms;
-allow grilservice_app sysfs_irq:dir r_dir_perms;
-allow grilservice_app sysfs_irq:file r_file_perms;
+allow grilservice_app scone_aidl_service:service_manager find;
+allow grilservice_app wifi_service:service_manager find;
 
+allow grilservice_app app_function_service:service_manager find;
+allow grilservice_app pixel_bluetooth_service_type:service_manager find;
+allow grilservice_app sysfs_kernel_metrics:dir { getattr ioctl lock open read search watch watch_reads };
+allow grilservice_app sysfs_kernel_metrics:file { getattr ioctl lock map open read watch watch_reads };
+allow grilservice_app sysfs_kernel_metrics:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow grilservice_app vendor_mtk_radio_prop:file { getattr map open read };
 dontaudit grilservice_app default_android_service:service_manager find;
-dontaudit grilservice_app hal_bluetooth_coexistence_service:service_manager find;

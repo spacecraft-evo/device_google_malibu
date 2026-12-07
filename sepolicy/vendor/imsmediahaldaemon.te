@@ -1,0 +1,18 @@
+type imsmediahaldaemon, domain, halserverdomain, hal_telephony, hal_telephony_server;
+type imsmediahaldaemon_exec, file_type, exec_type, vendor_file_type;
+allow imsmediahaldaemon imsmediahaldaemon_exec:file { entrypoint execute getattr map open read };
+allow imsmediahaldaemon imsstack_app:fd use;
+allow imsmediahaldaemon imsstack_app:udp_socket { getattr read write };
+allow imsmediahaldaemon init:unix_stream_socket connectto;
+allow imsmediahaldaemon mtk_wwan_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow imsmediahaldaemon property_socket:sock_file write;
+allow imsmediahaldaemon radio:binder { call transfer };
+allow imsmediahaldaemon radio:fd use;
+allow imsmediahaldaemon self:netlink_route_socket { create nlmsg_read nlmsg_readpriv read write };
+allow imsmediahaldaemon servicemanager:binder { call transfer };
+allow imsmediahaldaemon servicemanager:fd use;
+allow imsmediahaldaemon su:fd use;
+allow imsmediahaldaemon sysfs_modem:file { append getattr ioctl lock map open read watch watch_reads write };
+allow imsmediahaldaemon vendor_imsmedia_prop:file { getattr map open read };
+allow imsmediahaldaemon vendor_imsmedia_prop:property_service set;
+allow imsmediahaldaemon vendor_mtk_radio_prop:file { getattr map open read };

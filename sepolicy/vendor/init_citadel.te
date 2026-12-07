@@ -10,3 +10,15 @@ vndbinder_use(init_citadel)
 allow init_citadel citadel_updater:file rx_file_perms;
 allow init_citadel citadeld_service:service_manager find;
 allow init_citadel vendor_toolbox_exec:file rx_file_perms;
+
+allow init_citadel init:unix_stream_socket connectto;
+allow init_citadel postinstall:fd use;
+allow init_citadel postinstall_file:dir { getattr ioctl lock open read search watch watch_reads };
+allow init_citadel postinstall_file:file { getattr ioctl lock map open read watch watch_reads };
+allow init_citadel property_socket:sock_file write;
+allow init_citadel update_engine:fd use;
+allow init_citadel update_engine:fifo_file write;
+allow init_citadel vendor_nos_citadel_init_version_old:file { getattr map open read };
+allow init_citadel vendor_nos_citadel_init_version_old:property_service set;
+allow init_citadel vendor_nos_citadel_updates_tried:file { getattr map open read };
+allow init_citadel vendor_nos_citadel_updates_tried:property_service set;

@@ -1,16 +1,15 @@
+type chre_data_file, data_file_type, file_type;
+
 hal_client_domain(hal_contexthub_default, hal_bluetooth_lpp)
 hal_client_domain(hal_contexthub_default, hal_graphics_allocator)
 
 hal_server_domain(hal_contexthub_default, hal_bluetooth_lpp)
 
-binder_call(hal_contexthub_default, hal_gnss_pixel)
 binder_call(hal_contexthub_default, hal_light_default)
 binder_call(hal_contexthub_default, hal_sensors_default)
 binder_call(hal_contexthub_default, hal_wifi_ext)
 
 get_prop(hal_contexthub_default, vendor_aoc_prop)
-
-unix_socket_connect(hal_contexthub_default, chre, chre)
 
 wakelock_use(hal_contexthub_default)
 
@@ -22,3 +21,5 @@ allow hal_contexthub_default hal_graphics_mapper_hwservice:hwservice_manager fin
 allow hal_contexthub_default hal_wifi_ext_service:service_manager find;
 allow hal_contexthub_default sysfs_aoc:dir search;
 allow hal_contexthub_default sysfs_aoc_boottime:file r_file_perms;
+
+allow hal_contexthub_default contexthub_shared_data_heap_device:chr_file { getattr ioctl lock map open read watch watch_reads };

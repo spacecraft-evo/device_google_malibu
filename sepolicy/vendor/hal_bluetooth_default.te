@@ -1,0 +1,1 @@
+allow hal_bluetooth_default hal_power_stats_default:binder transfer;

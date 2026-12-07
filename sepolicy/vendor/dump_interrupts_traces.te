@@ -1,0 +1,8 @@
+pixel_bugreport(dump_interrupts_traces)
+
+type tracefs_instances_interrupts, fs_type, sysfs_type, tracefs_type;
+
+allow dump_interrupts_traces debugfs_tracing_instances:dir search;
+allow dump_interrupts_traces radio_vendor_data_file:dir { add_name create getattr search write };
+allow dump_interrupts_traces radio_vendor_data_file:file { create getattr open write };
+allow dump_interrupts_traces tracefs_instances_interrupts:file { getattr open read };

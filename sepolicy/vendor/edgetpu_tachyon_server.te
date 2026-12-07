@@ -1,0 +1,7 @@
+allow edgetpu_tachyon_server aocxd:binder { call transfer };
+allow edgetpu_tachyon_server aocxd:fd use;
+allow edgetpu_tachyon_server hal_audio_default:memfd_file { getattr map read write };
+allow edgetpu_tachyon_server hal_camera_default:memfd_file { getattr map read write };
+allow edgetpu_tachyon_server mediacodec_google:binder { call transfer };
+allow edgetpu_tachyon_server mediacodec_google:fd use;
+allow edgetpu_tachyon_server self:memfd_file { create getattr map read write };

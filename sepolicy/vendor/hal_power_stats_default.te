@@ -1,22 +1,26 @@
-type powerstats_vendor_data_file, data_file_type, file_type;
-type sysfs_wifi, fs_type, sysfs_type;
+type sysfs_powerstats, fs_type, sysfs_type;
 
 binder_call(hal_power_stats_default, hal_bluetooth_btlinux)
 binder_call(hal_power_stats_default, hal_graphics_composer_default)
 
-r_dir_file(hal_power_stats_default, powerstats_vendor_data_file)
-r_dir_file(hal_power_stats_default, sysfs_acpm_stats)
 r_dir_file(hal_power_stats_default, sysfs_aoc)
 r_dir_file(hal_power_stats_default, sysfs_aoc_dumpstate)
 r_dir_file(hal_power_stats_default, sysfs_cpu)
 r_dir_file(hal_power_stats_default, sysfs_display)
 r_dir_file(hal_power_stats_default, sysfs_edgetpu)
+r_dir_file(hal_power_stats_default, sysfs_gpu)
+r_dir_file(hal_power_stats_default, sysfs_gxp)
 r_dir_file(hal_power_stats_default, sysfs_iio_devices)
 r_dir_file(hal_power_stats_default, sysfs_leds)
 r_dir_file(hal_power_stats_default, sysfs_odpm)
+r_dir_file(hal_power_stats_default, sysfs_powerstats)
 r_dir_file(hal_power_stats_default, sysfs_scsi_devices_0000)
-r_dir_file(hal_power_stats_default, sysfs_wifi)
 r_dir_file(hal_power_stats_default, vendor_gps_file)
 
-allow hal_power_stats_default sysfs_odpm:dir search;
-allow hal_power_stats_default sysfs_odpm:file rw_file_perms;
+allow hal_power_stats_default hal_bluetooth_default:binder { call transfer };
+allow hal_power_stats_default hal_bluetooth_default:fd use;
+allow hal_power_stats_default shell:fd use;
+allow hal_power_stats_default shell:fifo_file write;
+allow hal_power_stats_default sysfs_devices_system_cpu:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_power_stats_default sysfs_devices_system_cpu:file { getattr ioctl lock map open read watch watch_reads };
+allow hal_power_stats_default sysfs_devices_system_cpu:lnk_file { getattr ioctl lock map open read watch watch_reads };

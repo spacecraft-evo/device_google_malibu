@@ -1,0 +1,56 @@
+type shared_modem_platform, domain;
+type shared_modem_platform_exec, exec_type, file_type, vendor_file_type;
+type sysfs_kernel_metrics, fs_type, sysfs_type;
+type sysfs_modem, fs_type, sysfs_type;
+
+hal_server_domain(shared_modem_platform, hal_shared_modem_platform)
+
+get_prop(shared_modem_platform, vendor_logger_prop)
+get_prop(shared_modem_platform, vendor_rild_prop)
+
+init_daemon_domain(shared_modem_platform)
+
+perfetto_producer(shared_modem_platform)
+
+set_prop(shared_modem_platform, vendor_modem_prop)
+
+allow shared_modem_platform dumpstate:fd use;
+allow shared_modem_platform dumpstate:fifo_file write;
+allow shared_modem_platform mnt_vendor_file:dir search;
+allow shared_modem_platform modem_stat_data_file:dir rw_dir_perms;
+allow shared_modem_platform modem_stat_data_file:file create_file_perms;
+allow shared_modem_platform modem_userdata_file:dir rw_dir_perms;
+allow shared_modem_platform modem_userdata_file:file { append create getattr open read setattr unlink write };
+allow shared_modem_platform radio_device:chr_file { ioctl open read write };
+allow shared_modem_platform radio_vendor_data_file:dir rw_dir_perms;
+allow shared_modem_platform radio_vendor_data_file:file create_file_perms;
+allow shared_modem_platform radio_vendor_data_file:sock_file { create unlink write };
+allow shared_modem_platform serial_device:chr_file { ioctl open read write };
+allow shared_modem_platform sysfs_kernel_metrics:file r_file_perms;
+allow shared_modem_platform sysfs_modem:file { getattr open write };
+
+allow shared_modem_platform apc_service:service_manager find;
+allow shared_modem_platform keystore:binder { call transfer };
+allow shared_modem_platform keystore:fd use;
+allow shared_modem_platform keystore:keystore2_key { get_info rebind use };
+allow shared_modem_platform keystore_service:service_manager find;
+allow shared_modem_platform legacykeystore_service:service_manager find;
+allow shared_modem_platform mtk_wwan_device:chr_file { append getattr ioctl lock map open read watch watch_reads write };
+allow shared_modem_platform pixel_modem_app:binder transfer;
+allow shared_modem_platform pixel_modem_app:dir search;
+allow shared_modem_platform pixel_modem_app:file { getattr open read };
+allow shared_modem_platform radio_device:chr_file { append getattr lock map watch watch_reads };
+allow shared_modem_platform self:netlink_kobject_uevent_socket { bind create read setopt };
+allow shared_modem_platform sysfs_modem:file { ioctl lock map read watch watch_reads };
+allow shared_modem_platform vendor_audio_prop:file { getattr map open read };
+allow shared_modem_platform vendor_audio_prop:property_service set;
+allow shared_modem_platform vendor_modem_info_prop:file { getattr map open read };
+allow shared_modem_platform vendor_modem_info_prop:property_service set;
+allow shared_modem_platform vendor_mtk_radio_prop:file { getattr map open read };
+allow shared_modem_platform vendor_mtk_radio_prop:property_service set;
+allow shared_modem_platform vendor_pms_data_file:dir { getattr open read remove_name search write };
+allow shared_modem_platform vendor_pms_data_file:file { getattr open read unlink };
+allow shared_modem_platform vendor_ramdump_prop:file { getattr map open read };
+allow shared_modem_platform vendor_tcpdump_log_prop:file { getattr map open read };
+allow shared_modem_platform vendor_tcpdump_log_prop:property_service set;
+allowxperm shared_modem_platform radio_device:chr_file ioctl { 0x7501-0x7504 };

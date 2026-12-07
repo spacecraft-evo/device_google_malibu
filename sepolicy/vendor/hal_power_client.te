@@ -1,0 +1,1 @@
+allow hal_power_client hal_power_default:memfd_file { getattr map read write };

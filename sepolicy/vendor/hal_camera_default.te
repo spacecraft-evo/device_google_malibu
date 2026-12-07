@@ -16,8 +16,9 @@ add_service(hal_camera_default, vendor_intelligent_camera_hal_service)
 binder_call(hal_camera_default, edgetpu_app_server)
 binder_call(hal_camera_default, edgetpu_tachyon_server)
 binder_call(hal_camera_default, edgetpu_vendor_server)
-binder_call(hal_camera_default, mediacodec_samsung)
-binder_call(hal_camera_default, system_server)
+binder_call(hal_camera_default, mediacodec_google)
+binder_call(hal_camera_default, sensor_service_server)
+binder_call(hal_camera_default, stats_service_server)
 binder_call(hal_camera_default, vendor_pbcs_app)
 binder_call(hal_camera_default, vendor_pcs_app)
 
@@ -29,15 +30,12 @@ get_prop(hal_camera_default, vendor_tflite_delegate_prop)
 
 set_prop(hal_camera_default, vendor_camera_prop)
 
-vndbinder_use(hal_camera_default)
-
 wakelock_use(hal_camera_default)
 
 allow hal_camera_default aoc_device:chr_file rw_file_perms;
 allow hal_camera_default apex_info_file:file r_file_perms;
 allow hal_camera_default camera_binder_service:service_manager find;
 allow hal_camera_default camera_lyricconfigprovider_service:service_manager find;
-allow hal_camera_default dmabuf_system_heap_device:chr_file r_file_perms;
 allow hal_camera_default eco_service:service_manager find;
 allow hal_camera_default edgetpu_app_service:service_manager find;
 allow hal_camera_default edgetpu_device:chr_file rw_file_perms;
@@ -47,8 +45,7 @@ allow hal_camera_default fwk_stats_service:service_manager find;
 allow hal_camera_default gxp_device:chr_file rw_file_perms;
 allow hal_camera_default hal_pixel_remote_camera_service:service_manager find;
 allow hal_camera_default hal_radio_ext_service:service_manager find;
-allow hal_camera_default hal_radioext_hwservice:hwservice_manager find;
-allow hal_camera_default hw_jpg_device:chr_file rw_file_perms;
+allow hal_camera_default iif_device:chr_file rw_file_perms;
 allow hal_camera_default kernel:process setsched;
 allow hal_camera_default lwis_device:chr_file rw_file_perms;
 allow hal_camera_default mnt_vendor_file:dir search;
@@ -57,14 +54,33 @@ allow hal_camera_default persist_camera_file:file create_file_perms;
 allow hal_camera_default persist_file:dir search;
 allow hal_camera_default self:global_capability_class_set sys_nice;
 allow hal_camera_default sysfs_devfreq_cur:file r_file_perms;
+allow hal_camera_default sysfs_display:dir r_dir_perms;
 allow hal_camera_default sysfs_display:file r_file_perms;
 allow hal_camera_default sysfs_leds:dir r_dir_perms;
 allow hal_camera_default sysfs_leds:file r_file_perms;
+allow hal_camera_default sysfs_vendor_mm:dir search;
+allow hal_camera_default sysfs_vendor_mm:file r_file_perms;
 allow hal_camera_default tee_device:chr_file rw_file_perms;
-allow hal_camera_default vendor_camera_data_file:dir rw_dir_perms;
+allow hal_camera_default vendor_camera_data_file:dir create_dir_perms;
 allow hal_camera_default vendor_camera_data_file:file create_file_perms;
 
-dontaudit hal_camera_default system_data_file:dir search;
-dontaudit hal_camera_default system_userdir_file:dir search;
-dontaudit hal_camera_default traced:unix_stream_socket connectto;
-dontaudit hal_camera_default traced_producer_socket:sock_file write;
+dontaudit hal_camera_default shell_data_file:dir search;
+dontaudit hal_camera_default system_data_file:dir { read search write };
+dontaudit hal_camera_default system_userdir_file:dir { read search write };
+
+allow hal_camera_default edgetpu_tachyon_server:memfd_file { getattr map read write };
+allow hal_camera_default edgetpu_vendor_server:memfd_file { getattr map read write };
+allow hal_camera_default gpu_service:service_manager find;
+allow hal_camera_default gpuservice:binder { call transfer };
+allow hal_camera_default gpuservice:fd use;
+allow hal_camera_default hal_imagecodec_google_service:service_manager find;
+allow hal_camera_default hal_sensors_default:unix_stream_socket connectto;
+allow hal_camera_default imagecodec_google:binder { call transfer };
+allow hal_camera_default imagecodec_google:fd use;
+allow hal_camera_default self:memfd_file { create getattr map read write };
+allow hal_camera_default sensor_data_file:dir search;
+allow hal_camera_default sensor_data_file:sock_file write;
+allow hal_camera_default system_server:binder call;
+allow hal_camera_default system_server:fd use;
+dontaudit hal_camera_default system_data_file:dir { add_name create getattr open };
+dontaudit hal_camera_default system_data_file:file { create getattr open read write };

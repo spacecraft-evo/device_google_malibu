@@ -1,3 +1,8 @@
 binder_call(rilextensionservice_app, rild)
 
 allow rilextensionservice_app hal_ril_ext_service:service_manager find;
+
+allow rilextensionservice_app init:unix_stream_socket connectto;
+allow rilextensionservice_app property_socket:sock_file write;
+allow rilextensionservice_app vendor_mtk_radio_prop:file { getattr map open read };
+allow rilextensionservice_app vendor_mtk_radio_prop:property_service set;

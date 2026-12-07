@@ -1,0 +1,7 @@
+type intelligent_camera_server, domain, halclientdomain, hal_camera_client;
+type intelligent_camera_server_exec, file_type, exec_type, vendor_file_type;
+allow intelligent_camera_server hal_camera:memfd_file { getattr map read write };
+allow intelligent_camera_server intelligent_camera_server_exec:file { entrypoint execute getattr map open read };
+allow intelligent_camera_server intelligent_camera_service:service_manager { add find };
+allow intelligent_camera_server servicemanager:binder { call transfer };
+allow intelligent_camera_server vendor_intelligent_camera_hal_service:service_manager find;

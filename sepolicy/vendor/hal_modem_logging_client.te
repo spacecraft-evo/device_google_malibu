@@ -1,0 +1,3 @@
+allow hal_modem_logging_client hal_modem_logging_server:binder { call transfer };
+allow hal_modem_logging_client hal_modem_logging_server:fd use;
+allow hal_modem_logging_client hal_modem_logging_service:service_manager find;

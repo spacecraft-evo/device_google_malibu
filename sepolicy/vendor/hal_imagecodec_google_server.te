@@ -1,0 +1,2 @@
+allow hal_imagecodec_google_server dumpstate:fd use;
+allow hal_imagecodec_google_server dumpstate:fifo_file write;

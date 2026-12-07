@@ -1,0 +1,2 @@
+allow hal_shared_modem_platform_server dumpstate:fd use;
+allow hal_shared_modem_platform_server dumpstate:fifo_file write;

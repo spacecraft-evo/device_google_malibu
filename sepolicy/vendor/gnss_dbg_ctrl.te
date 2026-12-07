@@ -1,0 +1,6 @@
+type gnss_dbg_ctrl, domain;
+type gnss_dbg_ctrl_exec, file_type, exec_type, vendor_file_type;
+allow gnss_dbg_ctrl gnss_daemon:unix_stream_socket connectto;
+allow gnss_dbg_ctrl gnss_dbg_ctrl_exec:file { entrypoint execute getattr map open read };
+allow gnss_dbg_ctrl vendor_gps_file:dir { add_name getattr ioctl lock open read remove_name search watch watch_reads write };
+allow gnss_dbg_ctrl vendor_gps_file:file { append create getattr ioctl lock map open read rename setattr unlink watch watch_reads write };

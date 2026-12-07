@@ -2,7 +2,6 @@ type persist_sensor_reg_file, file_type, vendor_persist_type;
 type sensor_data_file, data_file_type, file_type;
 type sensor_reg_data_file, data_file_type, file_type;
 type sysfs_aoc_reset, fs_type, sysfs_type;
-type sysfs_write_leds, fs_type, sysfs_type;
 
 hal_client_domain(hal_sensors_default, hal_graphics_allocator)
 hal_client_domain(hal_sensors_default, hal_thermal)
@@ -14,7 +13,6 @@ binder_call(hal_sensors_default, system_server)
 
 get_prop(hal_sensors_default, vendor_aoc_prop)
 get_prop(hal_sensors_default, vendor_chre_hal_prop)
-get_prop(hal_sensors_default, vendor_dynamic_sensor_prop)
 
 r_dir_file(hal_sensors_default, persist_camera_file)
 r_dir_file(hal_sensors_default, persist_sensor_reg_file)
@@ -41,8 +39,15 @@ allow hal_sensors_default sysfs_aoc:file r_file_perms;
 allow hal_sensors_default sysfs_aoc_boottime:file rw_file_perms;
 allow hal_sensors_default sysfs_aoc_dumpstate:file r_file_perms;
 allow hal_sensors_default sysfs_aoc_reset:file rw_file_perms;
+allow hal_sensors_default sysfs_display:dir search;
 allow hal_sensors_default sysfs_display:file r_file_perms;
 allow hal_sensors_default sysfs_leds:dir search;
 allow hal_sensors_default sysfs_leds:file rw_file_perms;
 allow hal_sensors_default sysfs_wlc:dir r_dir_perms;
-allow hal_sensors_default sysfs_write_leds:file rw_file_perms;
+
+allow hal_sensors_default sysfs_charger_chip:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_sensors_default sysfs_charger_chip:file { getattr ioctl lock map open read watch watch_reads };
+allow hal_sensors_default sysfs_charger_chip:lnk_file { getattr ioctl lock map open read watch watch_reads };
+allow hal_sensors_default sysfs_typec:dir { getattr ioctl lock open read search watch watch_reads };
+allow hal_sensors_default sysfs_typec:file { getattr ioctl lock map open read watch watch_reads };
+allow hal_sensors_default sysfs_typec:lnk_file { getattr ioctl lock map open read watch watch_reads };

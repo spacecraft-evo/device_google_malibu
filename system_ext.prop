@@ -3,3 +3,6 @@ ro.audio.ihaladaptervendorextension_enabled=true
 
 # Camera
 ro.camerax.extensions.enabled=true
+
+# RKP (stock value)
+remote_provisioning.use_cert_processor=false
