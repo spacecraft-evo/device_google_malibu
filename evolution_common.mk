@@ -9,3 +9,8 @@ include packages/apps/PixelParts/device.mk
 
 # UDFPS
 TARGET_HAS_UDFPS := true
+
+# Artifact path requirements
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+    system/etc/permissions/privapp-permissions-appbackup.xml \
+    system/priv-app/AppDataBackup/%
