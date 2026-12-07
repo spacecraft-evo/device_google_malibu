@@ -14,3 +14,7 @@ TARGET_HAS_UDFPS := true
 PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
     system/etc/permissions/privapp-permissions-appbackup.xml \
     system/priv-app/AppDataBackup/%
+
+# Vendor API level
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.api_level=202604
