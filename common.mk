@@ -214,6 +214,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
 	Iwlan
 
+# IMS
+PRODUCT_PACKAGES += \
+	GbaService \
+	ImsStack \
+	privapp_permissions_com.android.imsstack \
+	sysconfig_com.android.imsstack
+
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 
 PRODUCT_COPY_FILES += \
