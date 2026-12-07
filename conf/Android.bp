@@ -31,3 +31,9 @@ filegroup {
     ],
 }
 
+prebuilt_etc {
+    name: "init.malibu.sensors.rc",
+    src: "init.sensors.rc",
+    sub_dir: "init",
+    vendor: true,
+}

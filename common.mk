@@ -119,7 +119,8 @@ PRODUCT_COPY_FILES += \
 	frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml
 
 # Add sensor HAL AIDL product packages
-PRODUCT_PACKAGES += android.hardware.sensors-service.multihal
+PRODUCT_PACKAGES += android.hardware.sensors-service.multihal \
+	init.malibu.sensors.rc
 
 # MIDI feature
 PRODUCT_COPY_FILES += \
@@ -133,10 +134,6 @@ include hardware/google/pixel/rebalance_interrupts/rebalance_interrupts.mk
 # Camera
 PRODUCT_SOONG_NAMESPACES += \
     hardware/google/camera
-
-# Storage health HAL
-PRODUCT_PACKAGES += \
-	android.hardware.health.storage-service.default
 
 # storage pixelstats
 -include hardware/google/pixel/pixelstats/device.mk
@@ -335,7 +332,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml
 
 PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.st
+    android.hardware.nfc2-service.st
 
 # Overlays
 PRODUCT_PACKAGES += \

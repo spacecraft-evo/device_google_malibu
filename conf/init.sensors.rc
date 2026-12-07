@@ -1,0 +1,2 @@
+on property:init.svc.zygote=restarting
+    restart vendor.sensors-hal-multihal
