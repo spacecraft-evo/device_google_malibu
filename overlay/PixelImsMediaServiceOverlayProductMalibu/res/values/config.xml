@@ -4,5 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <bool name="enable_vdsda">true</bool>
+    <bool name="cp_noflow_supported">true</bool>
+    <bool name="enable_session_leak_detection">false</bool>
+    <integer name="audio_switch_mode">2</integer>
 </resources>

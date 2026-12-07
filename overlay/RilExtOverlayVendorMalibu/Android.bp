@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "PixelConnectivityOverlay2025",
-    product_specific: true,
+    name: "RilExtOverlayVendorMalibu",
+    vendor: true,
 }

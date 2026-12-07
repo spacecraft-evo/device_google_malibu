@@ -21,4 +21,16 @@
 
     <!-- Configuration to swipe to open glanceable hub -->
     <bool name="config_swipeToOpenGlanceableHub">true</bool>
+
+    <array name="nits">
+        <item>0.5</item>
+        <item>1450.0</item>
+        <item>2450.0</item>
+    </array>
+
+    <array name="nits_to_brightness_curve">
+        <item>0.0</item>
+        <item>0.6</item>
+        <item>1.0</item>
+    </array>
 </resources>

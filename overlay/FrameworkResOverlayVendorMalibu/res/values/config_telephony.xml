@@ -38,13 +38,13 @@
          will move to IDLE state. This timeout duration is used for satellite with NB IOT radio
          technologies.
          -->
-    <integer name="config_satellite_nb_iot_inactivity_timeout_millis">2147483647</integer>
+    <integer name="config_satellite_nb_iot_inactivity_timeout_millis">600000</integer>
 
     <!-- The time duration in millis after which cellular scanning will be enabled and satellite
          will move to IDLE state. This timeout duration is used for satellite with NB IOT radio
          technologies in demo mode.
          -->
-    <integer name="config_satellite_demo_mode_nb_iot_inactivity_timeout_millis">2147483647</integer>
+    <integer name="config_satellite_demo_mode_nb_iot_inactivity_timeout_millis">600000</integer>
 
     <!-- The time duration in millis after which Telephony will abort the datagram sending requests.
          Telephony starts a timer when receiving a datagram sending request in either OFF, IDLE, or
@@ -167,9 +167,6 @@
         <item>1001</item>
     </integer-array>
 
-    <!-- Whether to enable APDU sender optimization i.e. a logical channel is opened and
-         kept open for multiple APDU commands within one session.-->
-    <bool name="euicc_optimize_apdu_sender">true</bool>
 
     <!-- Whether to wait for carrier config loaded before using operator name to publish from modem. -->
     <bool name="config_update_operator_name_after_carrier_config_loaded">true</bool>

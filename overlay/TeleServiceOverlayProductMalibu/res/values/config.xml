@@ -65,4 +65,12 @@
     <string-array name="thermal_mitigation_allowlisted_packages" translatable="false">
         <item>com.google.android.connectivitythermalpowermanager</item>
     </string-array>
+
+    <integer name="config_gba_release_time">70000</integer>
+
+    <string name="config_gba_package" translatable="false">com.android.gbaservice</string>
+
+    <string name="config_ims_mmtel_package" translatable="false">com.android.imsstack</string>
+
+    <string name="config_ims_rcs_package" translatable="false">com.android.imsstack</string>
 </resources>

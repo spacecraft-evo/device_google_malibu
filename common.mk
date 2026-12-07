@@ -348,20 +348,22 @@ PRODUCT_PACKAGES += \
     GlanceableHubSysuiConfigOverlay \
     GoogleConfigOverlay \
     GooglePermissionControllerSafetyCenterOverlay \
+    ImsStackOverlayProductMalibu \
     PixelConfigOverlay2019 \
     PixelConfigOverlay2021 \
     PixelConfigOverlayCommon \
-    PixelConnectivityOverlay2025 \
+    PixelConnectivityOverlay2026 \
     PixelDisplayServiceOverlayProductMalibu \
+    PixelImsMediaServiceOverlayProductMalibu \
     PixelNfcOverlayCommon \
     PixelNfcOverlayMalibu \
     PixelTetheringOverlay2021 \
-    PixelWifiOverlay2025Malibu \
+    PixelWifiOverlay2026Malibu \
+    RilExtOverlayVendorMalibu \
     SafetyRegulatoryInfoOverlayProductMalibu \
     SettingsGoogleOverlayProductMalibu \
     SettingsProviderOverlayProductMalibu \
     SettingsProviderOverlayVendorMalibu \
-    ShannonImsOverlayProductMalibu \
     SystemUIGoogleOverlayProductMalibu \
     SystemUIGoogleOverlayVendorMalibu \
     TeleServiceOverlayProductMalibu \

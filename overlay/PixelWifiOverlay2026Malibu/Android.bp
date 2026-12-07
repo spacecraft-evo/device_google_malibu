@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "PixelWifiOverlay2025Malibu",
+    name: "PixelWifiOverlay2026Malibu",
     product_specific: true,
 }

@@ -168,4 +168,8 @@
 
     <!-- Boolean indicating whether the mainline supplicant service should be enabled -->
     <bool name="config_wifiMainlineSupplicantEnabled">true</bool>
+
+    <bool name="config_wifiVoipDetectionEnabled">true</bool>
+
+    <bool name="config_wifi_subsystem_restart_bugreport_enabled">false</bool>
 </resources>

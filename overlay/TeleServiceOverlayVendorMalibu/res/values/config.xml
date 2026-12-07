@@ -97,4 +97,6 @@
          service. The device should fallback to the modem based domain selection architecture
          if this is not configured. -->
     <string name="config_domain_selection_service_component_name" translatable="false">com.android.phone/com.android.services.telephony.domainselection.TelephonyDomainSelectionService</string>
+
+    <integer name="config_in_service_wait_timer_when_dialing_emergency_routing_ecc_in_apm">0</integer>
 </resources>
