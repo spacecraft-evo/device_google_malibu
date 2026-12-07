@@ -29,7 +29,6 @@ ro.vendor.bluetooth.evb_bdaddr=22:22:22:33:44:55
 persist.vendor.camera.allow_external_binning_setting=true
 persist.vendor.camera.exif_reveal_make_model=true
 persist.vendor.camera.front_720P_always_binning=true
-persist.vendor.camera.ois_with_system_imu=true
 
 # Codec2
 debug.stagefright.c2-poolmask=458752
@@ -37,7 +36,6 @@ debug.stagefright.c2inputsurface=-1
 debug.stagefright.ccodec_delayed_params=1
 media.c2.dmabuf.padding=512
 media.c2.hal.selection=aidl
-media.c2.remove_rendering_depth=true
 
 # Context Hub
 ro.context_hub.chipset_supported=true
@@ -56,17 +54,12 @@ debug.hwc.m2m_cfg=single_layer:true,gca_only:true,tile:false,buffer_prealloc:tru
 ro.vendor.ddk.set.afbc=1
 ro.vendor.display.ambience.enable=true
 ro.vendor.display.ambience.idle_timeout_ms=100
-ro.vendor.display.dpu_fabric_devfreq.name=fabrt_freq
-ro.vendor.display.enable_screen_context_telemetry.global=false
-ro.vendor.display.enable_screen_context_telemetry.local=false
-ro.vendor.display.g2d_fabric_devfreq.name=fabmed_freq
-ro.vendor.display.primarydisplay_dpu_path=sswrp_dpu@ec00000/efd8000.dsi2host
-ro.vendor.display.secondarydisplay_dpu_path=sswrp_dpu@ec00000/eff8000.dsi2host
+ro.vendor.display.dpu_fabric_devfreq.name=fabdisp_clamp
+ro.vendor.display.g2d_fabric_devfreq.name=fabdisp_clamp
+ro.vendor.display.primarydisplay_dpu_path=sswrp_dpu@f400000/f7d8000.dsi2host
+ro.vendor.display.secondarydisplay_dpu_path=sswrp_dpu@f400000/f7f8000.dsi2host
 vendor.display.0.brightness.dimming.usage?=2
-vendor.display.1.brightness.dimming.usage?=2
 vendor.display.enable_hwc_usage_telemetry=0
-vendor.display.hwc.enable_histogram_observer_mode=0
-vendor.display.lbe.supported=1
 
 # DRM
 drm.service.enabled=true
@@ -76,7 +69,6 @@ media.mediadrmservice.enable=true
 vendor.edgetpu.cpu_scheduler.policy=FIFO
 vendor.edgetpu.cpu_scheduler.priority=99
 vendor.edgetpu.tflite_delegate.force_disable_io_coherency=0
-vendor.google.silicon.enable_iif_for_isolated_app=1
 vendor.google.silicon.enable_iif_for_priv_app=1
 
 # Factory reset
@@ -89,11 +81,6 @@ persist.vendor.udfps.lhbm_controlled_in_hal_supported=true
 # FRP
 ro.frp.pst=/dev/block/by-name/frp
 
-# GPS
-persist.vendor.gps.hal.service.name=vendor
-persist.vendor.gps.indoor.enabled=true
-ro.vendor.gps.pps.enabled=true
-
 # Graphics
 graphics.gpu.profiler.support=true
 graphics.gpu.profiler.support.gpu_counters.groups=true
@@ -104,7 +91,7 @@ graphics.gpu.profiler.support.gpu_frequency=true
 graphics.gpu.profiler.support.render_stages.queue_submit=true
 graphics.gpu.profiler.support.render_stages=true
 ro.egl.blobcache.multifile=true
-ro.egl.blobcache.multifile_limit=33554432
+ro.egl.blobcache.multifile_limit=134217728
 ro.hardware.egl=powervr
 ro.hardware.vulkan=powervr
 ro.opengles.version=196610
@@ -130,15 +117,9 @@ hypervisor.memory_reclaim.supported=1
 # Remote provisioning
 remote_provisioning.tee.rkp_only=1
 
-# RenderEngine
-debug.renderengine.graphite_preview2_optin=true
-
-# Rescue party
-persist.device_config.configuration.disable_rescue_party=true
-
 # SoC
 ro.soc.manufacturer=Google
-ro.soc.model=Tensor G5
+ro.soc.model=Tensor G6
 
 # sscoredump
 vendor.debug.ssrdump.type=sscoredump
@@ -157,7 +138,6 @@ debug.sf.frame_rate_multiple_threshold=120
 debug.sf.late.app.duration=16600000
 debug.sf.late.sf.duration=10500000
 debug.sf.layer_caching_active_layer_timeout_ms=1000
-debug.sf.productionize_readback_screenshot=1
 debug.sf.treat_170m_as_sRGB=1
 debug.sf.use_phase_offsets_as_durations=1
 persist.sys.sf.native_mode=2
@@ -180,32 +160,15 @@ ro.surface_flinger.wcg_composition_dataspace=143261696
 suspend.short_suspend_threshold_millis=5000
 
 # Telephony
-debug.bugle.enable_emergency_satellite_messaging=true
-persist.vendor.radio.config.carrier_config_dir=/mnt/vendor/modem_img/images/default/confpack
 persist.vendor.radio.multisim_switch_support=true
-persist.vendor.ril.crash_handling_mode=2
 persist.vendor.ril.db_ecc.id.type=5
 persist.vendor.ril.db_ecc.use.iccid_to_plmn=1
-persist.vendor.ril.ecc.use.xml=1
 persist.vendor.ril.enable_set_screen_state=1
-persist.vendor.ril.log.base_dir=/data/vendor/radio/sit-ril
-persist.vendor.ril.log.chunk_size=5242880
-persist.vendor.ril.log.num_file=3
-persist.vendor.ril.log_mask=3
-persist.vendor.ril.support_nr_ds=1
-persist.vendor.ril.use_radio_hal=2.2
-persist.vendor.sys.modem.logging.br_num=5
-persist.vendor.sys.modem.logging.enable=true
-persist.vendor.sys.silentlog.tcp=On
+persist.vendor.sys.modem.logging.enable=false
 persist.vendor.verbose_logging_enabled=false
 ro.telephony.default_network=26
-ro.vendor.cbd.modem_removable=1
-ro.vendor.cbd.modem_type=s5100sit
 ro.vendor.config.build_carrier=europen
-ro.vendor.ril.use_radio_hal=2.2
-ro.vendor.sys.modem.logging.loc=/data/vendor/slog
 telephony.active_modems.max_count=2
-vendor.rild.libpath=libsitril.so
 
 # Thermal
 persist.vendor.enable.thermal.genl=true

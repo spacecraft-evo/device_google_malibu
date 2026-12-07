@@ -4,7 +4,7 @@ persist.vendor.testing_battery_profile=2
 # Bluetooth
 bluetooth.ble.allow_enc_with_bredr=true
 bluetooth.ble.client.subrate_le_audio_mode_max_subrate.config=2
-bluetooth.ble.client.subrate_le_audio_mode_min_subrate.config=1
+bluetooth.ble.client.subrate_le_audio_mode_min_subrate.config=2
 bluetooth.core.le.dsa_transport_preference=iso-sw,le-acl
 bluetooth.core.le.rpa_offload=true
 bluetooth.core.le_audio.codec_extension_aidl.enabled=true
@@ -42,11 +42,11 @@ persist.bluetooth.a2dp_aac.vbr_supported=true
 persist.bluetooth.bqr.event_mask=295262
 persist.bluetooth.bqr.min_interval_ms=500
 persist.bluetooth.bqr.offload.associate_eventid=9,17
-persist.bluetooth.bqr.offload.associate_eventmask=4,5
-persist.bluetooth.bqr.offload.eventid=3
-persist.bluetooth.bqr.offload.mode=1
-persist.bluetooth.bqr.offload.timeout_s=0
-persist.bluetooth.bqr.offload.weight=10
+persist.bluetooth.bqr.offload.associate_eventmask=14,15
+persist.bluetooth.bqr.offload.eventid=3,4,2
+persist.bluetooth.bqr.offload.mode=1,1,3
+persist.bluetooth.bqr.offload.timeout_s=0,0,300
+persist.bluetooth.bqr.offload.weight=20,10,40
 persist.bluetooth.bqr.vnd_quality_mask=16
 persist.bluetooth.bqr.vnd_trace_mask=0
 persist.bluetooth.finder.supported=true
@@ -96,12 +96,11 @@ ro.quick_start.oem_id=00e0
 
 # Strongbox
 ro.strongbox.manufacturer=Google
-ro.strongbox.model=Titan-M2
+ro.strongbox.model=Titan-M3
 
 # Telephony
 persist.radio.multisim.config=dsds
 persist.radio.reboot_on_modem_change=false
-persist.vendor.ril.camp_on_earlier=1
 
 # Thermal
 ro.thermal_warmreset=true
@@ -112,7 +111,7 @@ persist.settings.large_screen_opt_for_dp.enabled=true
 # ZRAM
 mm.zram.maintenance.first_delay_seconds=86400
 mm.zram.maintenance.periodic_delay_seconds=86400
-mmd.zram.comp_algorithm=lz77eh
+mmd.zram.comp_algorithm=lz4
 mmd.zram.enabled=true
 mmd.zram.size=50%
 mmd.zram.writeback.device_size=2147483648
