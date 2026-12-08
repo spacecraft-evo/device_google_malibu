@@ -4,6 +4,7 @@ net_domain(imsstack_app)
 typeattribute imsstack_app coredomain;
 
 allow imsstack_app app_api_service:service_manager find;
+allow imsstack_app audioserver_service:service_manager find;
 allow imsstack_app cameraserver_service:service_manager find;
 allow imsstack_app radio_service:service_manager find;
 

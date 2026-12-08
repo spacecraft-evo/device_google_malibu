@@ -1,1 +1,3 @@
+allow radio imsstack_app:udp_socket { getattr getopt ioctl read setopt shutdown write };
+allowxperm radio imsstack_app:udp_socket ioctl unpriv_sock_ioctls;
 allow radio vendor_ims_app:udp_socket { getattr read setopt shutdown write };
