@@ -292,6 +292,10 @@ PRODUCT_PACKAGES += \
 
 # Bluetooth
 PRODUCT_PACKAGES += \
+    aidl_audio_set_configurations_bfbs \
+    aidl_audio_set_scenarios_bfbs \
+    aidl_default_audio_set_configurations_json \
+    aidl_default_audio_set_scenarios_json \
     android.hardware.bluetooth.prebuilt.xml \
     android.hardware.bluetooth_le.prebuilt.xml
 
