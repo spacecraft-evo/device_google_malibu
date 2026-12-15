@@ -9,6 +9,8 @@ get_prop(gxp_logging, vendor_gxp_prop)
 
 init_daemon_domain(gxp_logging)
 
+perfetto_producer(gxp_logging)
+
 allow gxp_logging fwk_stats_service:service_manager find;
 allow gxp_logging gxp_device:chr_file rw_file_perms;
 allow gxp_logging sysfs_gxp:dir search;

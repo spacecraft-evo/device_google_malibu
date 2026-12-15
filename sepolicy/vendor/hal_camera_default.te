@@ -30,6 +30,8 @@ get_prop(hal_camera_default, vendor_tflite_delegate_prop)
 
 set_prop(hal_camera_default, vendor_camera_prop)
 
+perfetto_producer(hal_camera_default)
+
 wakelock_use(hal_camera_default)
 
 allow hal_camera_default aoc_device:chr_file rw_file_perms;
