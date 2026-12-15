@@ -111,6 +111,7 @@ genfscon sysfs /devices/platform/google,usbc_port_cooling_dev/wakeup u:object_r:
 genfscon sysfs /devices/platform/gs_domain_idle/power-domain-cluster-1-state-0/min-residency-us u:object_r:sysfs_gs_domain_idle:s0
 genfscon sysfs /devices/platform/gs_domain_idle/power-domain-cluster-2-state-0/min-residency-us u:object_r:sysfs_gs_domain_idle:s0
 genfscon sysfs /devices/platform/gvdu u:object_r:sysfs_vdu:s0
+genfscon sysfs /devices/platform/gvdu/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/irm_gmc_freq/devfreq/irm_gmc_freq/vote_manager/powerhint_min_freq u:object_r:sysfs_fabric:s0
 genfscon sysfs /devices/platform/odm/odm:btbcm/rfkill/rfkill0/state u:object_r:sysfs_bluetooth_writable:s0
 genfscon sysfs /devices/platform/odm/odm:btbcm/rfkill/rfkill2/state u:object_r:sysfs_bluetooth_writable:s0
