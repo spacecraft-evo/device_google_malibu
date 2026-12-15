@@ -15,6 +15,7 @@ binder_call(hal_face_default, system_app)
 
 get_prop(hal_face_default, camera_config_prop)
 get_prop(hal_face_default, device_config_faceauth_native_prop)
+get_prop(hal_face_default, vendor_faceauth_prop)
 
 perfetto_producer(hal_face_default)
 
@@ -34,3 +35,5 @@ allow hal_face_default mnt_vendor_file:dir search;
 allow hal_face_default sysfs_faceauth_rawimage_heap:file rw_file_perms;
 allow hal_face_default tee_device:chr_file rw_file_perms;
 allow hal_face_default vndbinder_device:chr_file ioctl;
+
+dontaudit hal_face_default default_prop:file { getattr map open read };
