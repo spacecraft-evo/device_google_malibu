@@ -14,7 +14,7 @@
         <item>connectivity_thermal_power_manager/criteria_4_enabled=true</item>
         <item>connectivity_thermal_power_manager/criteria_4_lte_pref_mode=2</item>
         <item>connectivity_thermal_power_manager/wifi_disconnected_time_seconds=180</item>
-        <item>connectivity_thermal_power_manager/wifi_internet_driven_endc_product_carrier_id_set=panther,panther_beta,cheetah,cheetah_beta,lynx,lynx_beta,felix,felix_beta,shiba,shiba_beta,husky,husky_beta,akita,akita_beta,komodo,komodo_beta,tokay,tokay_beta,caiman,caiman_beta,comet,comet_beta,tegu,tegu_beta,frankel,frankel_beta,blazer,blazer_beta,kodiak,kodiak_beta,rango,rango_beta,stallion,stallion_beta@1,1989,2023,2576,2067,2071,2073,2577,2522,2075,2578,2083,2433,1949</item>
+        <item>connectivity_thermal_power_manager/wifi_internet_driven_endc_product_carrier_id_set=panther,panther_beta,cheetah,cheetah_beta,lynx,lynx_beta,felix,felix_beta,shiba,shiba_beta,husky,husky_beta,akita,akita_beta,komodo,komodo_beta,tokay,tokay_beta,caiman,caiman_beta,comet,comet_beta,tegu,tegu_beta,frankel,frankel_beta,blazer,blazer_beta,cubs,cubs_beta,grizzly,grizzly_beta,kodiak,kodiak_beta,yogi,yogi_beta,rango,rango_beta,stallion,stallion_beta@1,1989,2023,2576,2067,2071,2073,2577,2522,2075,2578,2083,2433,1949</item>
 
         <!-- Live Caption (Pixel 2017 + OEM) -->
         <item>device_personalization_services/Captions__allow_box_x_axis_movement=true</item>

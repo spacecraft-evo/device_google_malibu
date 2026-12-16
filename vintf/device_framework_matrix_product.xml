@@ -118,6 +118,7 @@
         <interface>
             <name>IDisplay</name>
             <instance>default</instance>
+            <instance>secondary</instance>
         </interface>
     </hal>
     <hal format="aidl">

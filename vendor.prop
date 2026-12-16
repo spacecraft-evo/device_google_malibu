@@ -56,8 +56,8 @@ ro.vendor.display.ambience.enable=true
 ro.vendor.display.ambience.idle_timeout_ms=100
 ro.vendor.display.dpu_fabric_devfreq.name=fabdisp_clamp
 ro.vendor.display.g2d_fabric_devfreq.name=fabdisp_clamp
-ro.vendor.display.primarydisplay_dpu_path=sswrp_dpu@f400000/f7d8000.dsi2host
-ro.vendor.display.secondarydisplay_dpu_path=sswrp_dpu@f400000/f7f8000.dsi2host
+ro.vendor.display.primarydisplay_dpu_path?=sswrp_dpu@f400000/f7d8000.dsi2host
+ro.vendor.display.secondarydisplay_dpu_path?=sswrp_dpu@f400000/f7f8000.dsi2host
 vendor.display.0.brightness.dimming.usage?=2
 vendor.display.enable_hwc_usage_telemetry=0
 
