@@ -86,7 +86,4 @@
 
     <!-- Maximum number of active tasks on a given Desktop Windowing session. Set to 0 for unlimited. -->
     <integer name="config_maxDesktopWindowingActiveTasks">8</integer>
-
-    <!-- Whether cv is available on the device. -->
-    <bool name="config_cv_available">true</bool>
 </resources>
