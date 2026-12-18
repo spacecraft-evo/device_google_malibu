@@ -9,4 +9,10 @@
 
     <!-- Margin on the left side of the carrier text on Keyguard -->
     <dimen name="keyguard_carrier_text_margin">70px</dimen>
+
+    <!-- Minimum height of the rows of the quick settings header -->
+    <dimen name="qs_header_row_min_height">50dp</dimen>
+
+    <!-- Padding above the quick settings panel -->
+    <dimen name="qs_panel_padding_top">64dp</dimen>
 </resources>

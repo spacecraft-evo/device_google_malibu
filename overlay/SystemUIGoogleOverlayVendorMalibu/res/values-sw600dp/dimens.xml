@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Minimum height of the rows of the quick settings header -->
+    <dimen name="qs_header_row_min_height">@*android:dimen/status_bar_height</dimen>
+</resources>
