@@ -90,6 +90,7 @@ graphics.gpu.profiler.support.gpu_counters=true
 graphics.gpu.profiler.support.gpu_frequency=true
 graphics.gpu.profiler.support.render_stages.queue_submit=true
 graphics.gpu.profiler.support.render_stages=true
+persist.vendor.pixel_gralloc.compression.video_encoder=false
 ro.egl.blobcache.multifile=true
 ro.egl.blobcache.multifile_limit=134217728
 ro.hardware.egl=powervr
