@@ -18,3 +18,9 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
 # Vendor API level
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.api_level=202604
+
+# Boot logs
+ifneq ($(TARGET_BUILD_VARIANT),user)
+PRODUCT_PACKAGES += \
+    bootlog.rc
+endif

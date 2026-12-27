@@ -1,0 +1,10 @@
+on post-fs
+    exec_background u:r:su:s0 root log -- /system/bin/logcat -b all -G 16M
+    mkdir /metadata/bootlog 0750 root log
+    start bootlog
+
+service bootlog /system/bin/logcat -b all -v threadtime -v usec -v printable -v uid -D -f /metadata/bootlog/logcat -r 2048 -n 3
+    user root
+    group log
+    seclabel u:r:su:s0
+    disabled
