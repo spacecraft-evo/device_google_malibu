@@ -49,7 +49,6 @@ vendor_public_prop(vendor_zram_nr_tags_prop)
 
 vendor_restricted_prop(vendor_aoc_prop)
 vendor_restricted_prop(vendor_audio_prop_restricted)
-vendor_restricted_prop(vendor_fingerprint_prop)
 vendor_restricted_prop(vendor_nfc_antenna_prop)
 vendor_restricted_prop(vendor_pixel_gralloc_prop)
 vendor_restricted_prop(vendor_ssrdump_prop)
