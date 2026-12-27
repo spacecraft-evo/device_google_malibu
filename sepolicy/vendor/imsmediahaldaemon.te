@@ -8,7 +8,7 @@ allow imsmediahaldaemon mtk_wwan_device:chr_file { append getattr ioctl lock map
 allow imsmediahaldaemon property_socket:sock_file write;
 allow imsmediahaldaemon radio:binder { call transfer };
 allow imsmediahaldaemon radio:fd use;
-allow imsmediahaldaemon self:netlink_route_socket { create nlmsg_read nlmsg_readpriv read write };
+allow imsmediahaldaemon self:netlink_route_socket { create nlmsg nlmsg_read nlmsg_readpriv read write };
 allow imsmediahaldaemon servicemanager:binder { call transfer };
 allow imsmediahaldaemon servicemanager:fd use;
 allow imsmediahaldaemon su:fd use;
