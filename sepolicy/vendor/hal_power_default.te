@@ -18,6 +18,8 @@ allow hal_power_default powerhal_vendor_data_file:dir rw_dir_perms;
 allow hal_power_default powerhal_vendor_data_file:file create_file_perms;
 allow hal_power_default proc_vendor_sched:file rw_file_perms;
 allow hal_power_default self:netlink_connector_socket { bind create read write };
+allow hal_power_default sysfs_batteryinfo:dir search;
+allow hal_power_default sysfs_batteryinfo:file rw_file_perms;
 allow hal_power_default sysfs_display:file rw_file_perms;
 allow hal_power_default sysfs_em_profile:file rw_file_perms;
 allow hal_power_default sysfs_fabric:file rw_file_perms;
