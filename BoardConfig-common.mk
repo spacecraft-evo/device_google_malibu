@@ -10,7 +10,7 @@ include build/make/target/board/BoardConfigPixelCommon.mk
 
 # Include settings for 16k page size kernel if enabled.
 ifneq ($(wildcard $(TARGET_KERNEL_DIR)/16kb/),)
-include device/google/laguna/BoardConfig-16k-common.mk
+include device/google/malibu/BoardConfig-16k-common.mk
 endif
 
 TARGET_ARCH := arm64
@@ -54,12 +54,12 @@ BOARD_PREBUILT_BOOTIMAGE := $(wildcard $(TARGET_KERNEL_DIR)/boot.img)
 TARGET_NO_KERNEL := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
-TARGET_RECOVERY_WIPE := device/google/laguna/conf/recovery.wipe
+TARGET_RECOVERY_WIPE := device/google/malibu/conf/recovery.wipe
 
 # This is the fstab file that will be included in the recovery image.  Note that
 # recovery doesn't care about the encryption settings, so it doesn't matter
 # whether we use the normal or the fips fstab here.
-TARGET_RECOVERY_FSTAB_GENRULE := gen_fstab.laguna-sw-encrypt
+TARGET_RECOVERY_FSTAB_GENRULE := gen_fstab.malibu-sw-encrypt
 
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_RECOVERY_UI_MARGIN_HEIGHT := 165
@@ -256,20 +256,20 @@ BOARD_VENDOR_SEPOLICY_DIRS += \
     hardware/google/pixel-sepolicy/googlebattery \
     hardware/google/pixel-sepolicy/input \
     hardware/google/pixel-sepolicy/powerstats \
-    device/google/laguna/sepolicy/certificates \
-    device/google/laguna/sepolicy/vendor
+    device/google/malibu/sepolicy/certificates \
+    device/google/malibu/sepolicy/vendor
 
 PRODUCT_PRIVATE_SEPOLICY_DIRS += \
-    device/google/laguna/sepolicy/product/private
+    device/google/malibu/sepolicy/product/private
 
 PRODUCT_PUBLIC_SEPOLICY_DIRS += \
-    device/google/laguna/sepolicy/product/public
+    device/google/malibu/sepolicy/product/public
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
-    device/google/laguna/sepolicy/system_ext/private
+    device/google/malibu/sepolicy/system_ext/private
 
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
-    device/google/laguna/sepolicy/system_ext/public
+    device/google/malibu/sepolicy/system_ext/public
 
 # Protected VM firmware
 BOARD_PVMFWIMAGE_PARTITION_SIZE := 0x00100000
